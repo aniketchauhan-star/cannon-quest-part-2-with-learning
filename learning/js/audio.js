@@ -33,9 +33,9 @@
  *   CQAudio._renderMusicOffline(name, secs) test hook -> {peak, rms, duration}
  *
  * Optional recorded sound effects (declared in content.js; only listed paths load):
- *   CONTENT.audio.overrides = { 'coin.clink': 'assets/audio/coin.mp3' }
+ *   CONTENT.audio.overrides = { 'coin.clink': 'assets/audio/coin-clink.webm' }
  * Recorded music, a loop per song (looped from `from` to `to` s; `level` 0..2):
- *   CONTENT.audio.music = { game: { src: 'assets/audio/music-game.mp3', from: 0.1, to: 83.58, level: 0.7 } }
+ *   CONTENT.audio.music = { game: { src: 'assets/audio/music-game.webm', from: 0.1, to: 83.58, level: 0.7 } }
  *
  * Every public method is wrapped so it can never throw into the game. If
  * AudioContext or speechSynthesis is missing, the game simply stays silent.

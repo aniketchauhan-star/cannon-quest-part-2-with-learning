@@ -98,6 +98,19 @@ into an equation and solved.
 - **HTML5, CSS3 and vanilla JavaScript** with no framework and no build step
 - **Web Audio API** plays the recorded music and sound effects; the browser's speech synthesis as a fallback
   for any line without a clip
+- **Music, ambience and sound effects** as Opus in WebM (`assets/audio/<name>.webm`), made from the MP3s
+  on 16 Dec 2026 to shrink the download: 3.2 MB became 2.2 MB, with every band of each sound within
+  1 dB of its MP3 and the music's and jungle's loop points in the same place. One short effect stays
+  MP3 (`balance-clang`): at the same quality its Opus copy came out bigger. A new recording made as an
+  MP3 is converted the same way, then named in `js/content.js` (`audio`). An effect or the ambience:
+  `ffmpeg -i in.mp3 -map_metadata -1 -c:a libopus -b:a 40k -vbr on -application lowdelay out.webm`.
+  Keep `lowdelay`: it makes Opus use its music mode from the first sample. Without it, Opus starts
+  in its speech mode, which dulls a short effect's 2–10 kHz by 2–3 dB and made the jungle's first
+  3.5 s (where its loop starts again) 2 dB quieter. The stereo music:
+  `-b:a 56k -vbr on -application audio` (it comes out at about 77 kbps, like the cannon game's
+  `battle.webm`)
+- **Pictures** as WebP. On 16 Dec 2026 most were re-encoded at the lowest quality (75 to 90) that looks the
+  same as before (SSIM 0.995 or more, no 32 px patch under 0.98, transparency untouched), to shrink the download
 - **Every word by key** in `locales/locales.json` (English only so far; `?lan=` picks a language),
   read with `T('key')` (`js/i18n.js`)
 - **Voice-over** as one MP3 clip per line, named by its key (`assets/vo/en/<key>.mp3`)
@@ -182,7 +195,7 @@ crown-quest/
 │   ├── audio.js / voice.js / vo_lines.js   # sound, voice playback and word timings
 │   └── main.js           # loading and the animated title screen
 ├── docs/                 # every voice line to record: VO_RECORD_ALL.txt, vo_batch.csv (the studio's batch), vo_map.csv (clip → line)
-└── assets/               # WebP art, sound effects (audio/), voice clips (vo/<language>/); carts/: Q6's castle, carts and treasure box; targets/: Q7's target, arrow and trophy; chest/: Q8's treasure room, chest, padlock, clue scrolls and Zippy's poses; race/: Q9's track, the two runners' poses, the banner and the finish flag; zippy/pose-*.webp: Zippy talking, thinking, pointing and cheering (Q6, Q7, Q9)
+└── assets/               # WebP art, music and sound effects (audio/, Opus .webm, one MP3), voice clips (vo/<language>/, MP3); carts/: Q6's castle, carts and treasure box; targets/: Q7's target, arrow and trophy; chest/: Q8's treasure room, chest, padlock, clue scrolls and Zippy's poses; race/: Q9's track, the two runners' poses, the banner and the finish flag; zippy/pose-*.webp: Zippy talking, thinking, pointing and cheering (Q6, Q7, Q9)
 ```
 
 Every word lives in `locales/locales.json` and every number in `js/content.js`, so they can be changed

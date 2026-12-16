@@ -95,7 +95,7 @@ section, `Esc` pauses it.
 - **WebP** sprites and a key-based i18n layer (`js/i18n.js`, `locales/locales.json`)
 - **The learning section** runs in a frame over the page (`#learn`, `src/38_learn.js`) and talks to
   the cannon game with `postMessage`. It is its own vanilla JavaScript game, with no build step, its
-  motion on the Web Animations API and its own MP3 voice clips
+  motion on the Web Animations API, its own MP3 voice clips, and Opus (`.webm`) music and sound effects
 - **Tooling:** Node.js for the build, and Python (Pillow, NumPy, SciPy, OpenCV) with FFmpeg for
   cutting art, voice clips and music
 

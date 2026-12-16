@@ -14,6 +14,16 @@
 /.gitignore
 /.vercelignore
 /*.png
+# build inputs the game never loads: build.sh embeds the sound effects in js/sfx.js and
+# js/sfx_title.js, and the fonts in index.html (their licences still ship)
+/assets/sfx
+/assets/fonts/*.woff2
+# the learning section's README pictures, and the castle and room with their banners
+# (castle-wall.webp and room-wall.webp, which the game shows, are made from them)
+/learning/assets/title/zippy.webp
+/learning/assets/title/grumble.webp
+/learning/assets/carts/castle.webp
+/learning/assets/chest/room.webp
 # the learning section's notes, voice scripts, tools and source pictures
 /learning/docs
 /learning/tools
