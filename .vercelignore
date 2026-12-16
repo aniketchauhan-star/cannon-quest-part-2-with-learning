@@ -1,0 +1,25 @@
+# Kept in the repository, never deployed: the source art, design notes, build
+# tools and sources. What is left is what the game loads: index.html, js/,
+# libs/, locales/, assets/ and learning/ (the learning section's own game
+# files), plus CREDITS.md for the licences.
+/art
+/docs
+/tools
+/src
+/claude
+/recordings
+/build.sh
+/CLAUDE.md
+/README.md
+/.gitignore
+/.vercelignore
+/*.png
+# the learning section's notes, voice scripts, tools and source pictures
+/learning/docs
+/learning/tools
+/learning/*.png
+/learning/CLAUDE.md
+/learning/README.md
+/learning/.claude
+/learning/.gitignore
+.DS_Store

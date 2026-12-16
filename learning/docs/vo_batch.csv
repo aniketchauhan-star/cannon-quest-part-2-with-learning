@@ -1,0 +1,108 @@
+﻿filename,text
+vo001,ज़िप्पी has spotted some golden crowns!
+vo002,"Grumble, the wise guardian, watches over these crowns."
+vo003,He allows only fair swaps. The balance must stay level!
+vo004,But wait... look closely!
+vo005,There are crowns on both sides!
+vo006,All crowns have the same mass. Let's call it x.
+vo007,Each coin has a mass of one unit.
+vo151,The three crowns and two coins have a mass of three x plus two units.
+vo009,"On this side, one crown and ten coins make x plus ten."
+vo010,"Since the balance is level, three x plus two equals x plus ten."
+vo011,Let's find x to help ज़िप्पी swap!
+vo012,There are crowns on both sides.
+vo135,Let's remove one crown from each side.
+vo136,Tap a crown on the left-hand side to remove it.
+vo137,Tap a crown on the right-hand side to remove it.
+vo015,The balance is level again!
+vo138,"Now, let's remove two coins from each side."
+vo139,Tap two coins on the left-hand side.
+vo140,Now tap two coins on the right-hand side.
+vo141,Two crowns balance eight coins.
+vo019,Divide both sides into two equal groups.
+vo020,"Each crown has a mass of four units. So, x equals four!"
+vo021,Let's check if x equals four is correct.
+vo022,Find the value of the left-hand side.
+vo023,Now find the value of the right-hand side.
+vo024,The left-hand side is fourteen.
+vo025,The right-hand side is fourteen.
+vo026,Both sides are equal!
+vo027,The balance is still level.
+vo028,"So, x equals four is the solution!"
+vo029,Give ज़िप्पी the four-unit bar.
+vo031,Another balance! Can we find this crown's mass?
+vo142,Let's remove two crowns from each side.
+vo143,Tap two crowns on the left-hand side.
+vo144,Now tap two crowns on the right-hand side.
+vo035,Now remove the three extra coins beside the crowns.
+vo145,Tap three coins on the left-hand side.
+vo146,Now tap three coins on the right-hand side.
+vo040,Let's return to the original equation and check our answer.
+vo041,The left-hand side is nineteen.
+vo042,The right-hand side is nineteen.
+vo043,Another fair swap! ज़िप्पी collects the crown!
+vo147,Another crown! Choose a gold bar to swap for it.
+vo148,Let's check if your chosen value balances both sides.
+vo045,Both sides are equal. The balance is level!
+vo046,Oops! The balance tipped. Try another value.
+vo149,Yay! Another crown for ज़िप्पी!
+vo152,We've used the balance to find x.
+vo153,"Now, let's use equations to solve real-life problems."
+vo087,ज़िप्पी needs to move some treasure boxes across the castle!
+vo088,"There are two delivery carts, but they charge differently."
+vo089,Here are their charges.
+vo090,At what number of boxes will both carts cost the same?
+vo091,Let's call the number of boxes x.
+vo092,Which equation shows that both carts cost the same?
+vo093,Let's find Cart A's total charge.
+vo094,"Now, find Cart B's total charge."
+vo154,Both carts have the same charge.
+vo155,"So, the equation is two x plus nine equals five x plus three."
+vo156,How many boxes will make both carts cost the same?
+vo097,Let's solve it together.
+vo157,Subtract five x from both sides.
+vo158,"Now, subtract nine from both sides."
+vo099,Divide both sides by minus three.
+vo100,Both carts cost the same for two boxes.
+vo101,ज़िप्पी is playing a new target game in the castle!
+vo102,Here's how the scores are given.
+vo159,The total score from three rounds is the same as the final score.
+vo160,What is the value of x?
+vo104,Which equation represents the situation?
+vo105,Let's write the total score from three rounds.
+vo176,The final score is x plus fourteen points.
+vo177,"So, the equation is three times, x plus two, equals x plus fourteen."
+vo107,"Now, find the value of x."
+vo108,Multiply both terms in the bracket by three.
+vo161,Subtract x from both sides.
+vo162,"Now, subtract six from both sides."
+vo178,The value of x is four.
+vo111,ज़िप्पी found a locked treasure chest with two clues!
+vo112,Here are the two clues.
+vo163,Both clues give the same result!
+vo164,Can you find the secret number?
+vo114,Let's call the secret number x.
+vo115,Which equation matches the two clues?
+vo116,Let's write the first clue as a fraction.
+vo117,"Now, write the second clue as a fraction."
+vo118,"Both clues give the same result. So, the equation is:"
+vo071,The denominators are three and five. Multiply both sides by fifteen.
+vo165,"Now, multiply out the brackets."
+vo166,Subtract three x from both sides.
+vo167,"Now, add five to both sides."
+vo074,Divide both sides by two.
+vo179,The secret number is seven.
+vo121,ज़िप्पी is watching a race between two runners!
+vo122,Here are the two runners.
+vo168,When will both runners have covered the same distance?
+vo124,Let's call the time x hours.
+vo125,Which equation shows when their distances are equal?
+vo126,Let's write the distance covered by each runner.
+vo169,Their distances are equal.
+vo170,"So, the equation is zero point five x plus one point two equals zero point two x plus two point four."
+vo128,"Now, let's solve it together."
+vo171,Subtract zero point two x from both sides.
+vo172,"Now, subtract one point two from both sides."
+vo130,Divide both sides by zero point three.
+vo132,Let's watch the race!
+vo134,"After four hours, both runners will be at the same distance."

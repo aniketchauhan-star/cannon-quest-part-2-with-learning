@@ -1,0 +1,245 @@
+CANNON QUEST 2: TEXT DIALOGUE
+Every line the game says or shows, in the order a player meets it.
+16 Dec 2026. The game reads these words from locales/locales.json, by key. When a line
+changes there, change it here too.
+All 26 spoken lines are recorded: 24 from recordings/2.mp3, and the two lines after the learning
+section from recordings/3.mp3 (16 Dec 2026).
+
+
+WHO TALKS
+  NARRATOR   The game's voice. It talks to the player from the first tap to the end screen.
+  x          The purple x locked in the golden cage. x has no lines: it cries in its cage
+             and dances when it is free.
+
+
+HOW A LINE REACHES THE PLAYER
+  board          Said aloud. Its words pop up on the wooden board at the top of the screen
+                 as they are said, and the board lifts away 1 second after the line ends.
+  board, stays   The same, but the board stays up until the player taps FIRE.
+  voice only     Said aloud, never shown.
+  SCREEN         Words on the screen itself: a title, a button, a tip. Never said.
+
+  Read x as the letter: "ex".
+
+
+===============================================================================================
+1. OPENING THE GAME
+===============================================================================================
+  [The phone is held upright: a card asks the player to turn it.]
+  SCREEN     Turn your device sideways
+             for the best view
+  SCREEN     Play anyway                                   button: closes the card
+
+  [The first screen is the learning section's own start screen (once a visit): Zippy's Sneaky
+   Swap, a game of its own with its own voice and words (learning/locales/locales.json; its
+   spoken lines are in learning/docs/VO_RECORD_ALL.txt). Its opening brings in Zippy, Grumble,
+   the crown and its title sign, then its wooden Play button.]
+  [Without the learning section (after Home, or with index.html?learn=0), the first screen is
+   the cannon game's own start screen instead. It comes in piece by piece: the CANNON QUEST 2
+   logo, the cannon, x crying in its cage, and the round Play button. The logo and the button
+   are pictures, with no text.]
+
+
+===============================================================================================
+2. THE LEARNING SECTION FIRST   (once a visit)
+===============================================================================================
+  [The learning section's Play is tapped: Zippy's intro, three balances, four word problems,
+   then its finale.]
+  [The finale over, the learning section fades out onto the empty deck.]
+
+  How it sounds: warm, then excited.
+  NARRATOR   We’ve balanced equations to collect crowns.   board
+  NARRATOR   Now, let’s use what we’ve learned to free x!  board
+  [The board stays up between the two lines, and on into "Welcome to Cannon Quest!" in 3.]
+
+
+===============================================================================================
+3. THE CANNON GAME BEGINS
+===============================================================================================
+  How it sounds: excited, inviting.
+
+  [The game builds itself one piece at a time: the cannon, the tray, the orbs, x's cage, then
+   the cloud with the first equation.]
+  NARRATOR   Welcome to Cannon Quest!                      board
+  [Without the learning section (after Home, or with index.html?learn=0), this comes as soon
+   as the cannon start screen's Play is tapped and the start screen has burst away.]
+
+
+===============================================================================================
+4. HOW TO PLAY   (the first game of a visit only, on round 1: 5x = 3x + 8)
+===============================================================================================
+  How it sounds: calm and clear, like showing a friend.
+
+  [A spotlight shows one thing at a time, ringed in gold. Everything else is dimmed.]
+
+  [The equation on the cloud.]
+  NARRATOR   Here’s the equation.                          board
+
+  [The cannon.]
+  NARRATOR   This is your cannon.                          board
+
+  [The orbs in the tray glow one after another.]
+  NARRATOR   These are your orbs.                          board
+
+  [A hand taps the −3x orb. Only this orb can be loaded now.]
+  NARRATOR   Tap the −3x orb first!                        board, stays
+               say: "Tap the minus three ex orb first!"
+
+  [−3x flies into socket 1. The hand moves to the ÷2 orb.]
+  NARRATOR   Then tap the ÷2 orb!                          board, stays
+               say: "Then tap the divide by two orb!"
+
+  [÷2 flies into socket 2. The hand moves to the FIRE button.]
+  NARRATOR   Now tap FIRE!                                 board, stays
+
+  [The player taps FIRE: the board lifts away and the cannon fires. Go to 6.]
+  [If the player does nothing for 7 seconds, the orb or button to tap gets a nudge. No words.]
+
+
+===============================================================================================
+5. ROUND 1 OF A NEW GAME   (after Play again or Home: no how-to-play)
+===============================================================================================
+  How it sounds: excited, inviting.
+
+  NARRATOR   Let’s free x!                                 board
+  [After Home, "Welcome to Cannon Quest!" comes first, as in 3.]
+
+
+===============================================================================================
+6. EACH NEW ROUND
+===============================================================================================
+  How it sounds: excited, inviting.
+
+  [The last cloud has burst. A new cloud forms with the next equation, new orbs drop into the
+   tray, and a new cage with x in it drops onto the deck. The player can load orbs at once.]
+  NARRATOR   Here comes the next one!                      board       round 2
+  NARRATOR   Another x is trapped. Free it!                board       round 3
+  NARRATOR   Load up and fire!                             board       round 4
+  NARRATOR   Here comes the next one!                      board       round 5
+  NARRATOR   Last one. Make it count!                      board       round 6
+
+
+===============================================================================================
+7. THE PLAYER LOADS TWO ORBS AND TAPS FIRE   (every round)
+===============================================================================================
+  [Every round uses the cannon with two sockets. The player taps or drags two orbs into them,
+   and they fire in order, 1 then 2. In the first round of a visit, the sockets are numbered
+   1 and 2 until the first shot.]
+  SCREEN     FIRE                                          the word on the cannon's button
+
+  [FIRE tapped before both sockets are full: the button shakes and a tip shows under it.]
+  SCREEN     Load 2 orbs first.                            when no orb is loaded
+  SCREEN     Load 1 more orb.                              when one orb is loaded
+
+  [FIRE: the board lifts away. Each orb flies into the cloud, splits in two and lands on both
+   sides of the equation.]
+
+  6a. x IS FREE
+  How it sounds: big and happy, celebrate!
+  [The cage cracks and bursts. x jumps out, dances and hops away. Then the cloud bursts.]
+  One of these, taking turns in this order through the game:
+  NARRATOR   Boom! x is free!                              voice only
+  NARRATOR   You did it!                                   voice only
+  NARRATOR   Brilliant shot!                               voice only
+  NARRATOR   Awesome shot!                                 voice only
+
+  6b. x IS STILL IN THE CAGE (first try)
+  How it sounds: gentle and kind, never like "wrong"; then warm and encouraging.
+  [The cage rattles and x keeps crying.]
+  NARRATOR   Oh no! x is still trapped.                    board
+  [The equation slides back and both orbs drop back into the tray. Nothing glows: the player
+   works it out again.]
+  NARRATOR   Not quite! Try again.                         board
+
+  6c. x IS STILL IN THE CAGE (second try)
+  How it sounds: gentle and kind, never like "wrong".
+  [The cage rattles again.]
+  NARRATOR   x is still locked in!                         board
+  [The game shows the way: the right two orbs glow, fly into the cannon and fire, and x is
+   freed. No line is said here, there is no cheer, and this x does not count.]
+
+
+===============================================================================================
+8. THE END   (after round 6)
+===============================================================================================
+  [The tray slides away and the cannon shrinks into smoke. Fireworks go up on both sides.]
+  SCREEN     Quest complete.                               the title, dropping in word by word
+
+  [x's broken cage drops onto the deck, and x jumps out and dances. If no x was freed, x stays
+   in its cage, crying.]
+  One line, by how many x the player freed (on the first try or the retry):
+  NARRATOR   Amazing! You freed x every time!              voice only     all 6 (big and happy)
+  NARRATOR   Great job! You freed x in most rounds.        voice only     4 or 5 (big and happy)
+  NARRATOR   Good try! Play again to free them all.        voice only     0 to 3 (warm)
+
+  [After x has danced for about 3 seconds, two buttons pop up.]
+  SCREEN     Play again                                    button: a new game, from 4
+  SCREEN     Home                                          button: back to the start screen
+
+
+===============================================================================================
+9. IN THE GAME'S LIST, BUT NOT USED NOW
+===============================================================================================
+  NARRATOR   Good step! Keep going.                        board     (warm)
+  NARRATOR   Nice move! Now the next step.                 board     (warm)
+             Praise after a right shot when x still needs another shot in the same round.
+             Every round is now one shot of two orbs, so these never come up.
+  SCREEN     Load an orb first.                            the FIRE tip for the cannon with
+                                                           one socket, which no round uses now
+
+
+===============================================================================================
+REFERENCE
+===============================================================================================
+
+WORDS ONLY SCREEN READERS AND BROWSERS USE (never on the game screen)
+  Cannon Quest 2                                           the page title, on the browser tab
+  Cannon Quest 2: load operations into the cannon, fire, and free x.
+                                                           the page description, in link previews
+  Play                                                     the Play button, which is a picture
+  Learn first: Zippy’s Sneaky Swap                         the learning section's frame
+  Fire                                                     the FIRE button's name
+  x is still sad in its cage                               x in its cage, in play and on the
+                                                           start and end screens
+  x is free and dancing                                    x dancing on the end screen
+
+
+THE SIX ROUNDS (the equation on the cloud and the 8 orbs in the tray)
+  Round  Equation          Orbs                                  The way      x
+  1      5x = 3x + 8       +3x  −3x  −8  ÷5  +8  ÷2  −5x  ×2      −3x, ÷2      4
+  2      3x + 7 = 4x + 2   −4x  +2  −3x  −7  ÷3  −2  +3x  +7      −3x, −2      5
+  3      12 − 2x = x       −2x  ÷3  −12  +2x  −x  ×3  +12  ÷2     +2x, ÷3      4
+  4      3(x + 2) = 2x     ÷3  −6  +2x  −2  −2x  +6  −3x  ×3      −2x, −6      −6
+  5      x/2 = x − 3       ×2  −x  +3  ×(−2)  −3  +x  ÷2  −2x     −x, ×(−2)    6
+  6      (x + 4)/3 = x/2   ×3  −2x  −4  ×6  ÷6  +2x  ×2  −3x      ×6, −2x      8
+  Any two orbs that free x are accepted, not only the way shown.
+
+
+SPOKEN LINES BY KEY (for voice-over: each line's clip is assets/VO/en/<key>.webm)
+  Key           Line                                       How it sounds    Recorded
+  voBridge1     We’ve balanced equations to collect crowns. warm             yes (3.mp3)
+  voBridge2     Now, let’s use what we’ve learned to free x! excited         yes (3.mp3)
+  voWelcome     Welcome to Cannon Quest!                   excited          yes
+  tutEquation   Here’s the equation.                       calm, showing    yes
+  tutCannon     This is your cannon.                       calm, showing    yes
+  tutOrbs       These are your orbs.                       calm, showing    yes
+  tutTapOrb     Tap the −3x orb first!                     calm, showing    yes
+  tutTapOrb2    Then tap the ÷2 orb!                       calm, showing    yes
+  tutTapFire    Now tap FIRE!                              calm, showing    yes
+  tutFreeX      Let’s free x!                              excited          yes
+  voNext1       Here comes the next one!                   excited          yes
+  voNext2       Another x is trapped. Free it!             excited          yes
+  voNext3       Load up and fire!                          excited          yes
+  voLast        Last one. Make it count!                   excited          yes
+  voFreed1      Boom! x is free!                           big and happy    yes
+  voFreed2      You did it!                                big and happy    yes
+  voFreed3      Brilliant shot!                            big and happy    yes
+  voFreed4      Awesome shot!                              big and happy    yes
+  voStuck1      Oh no! x is still trapped.                 gentle           yes
+  voRetry       Not quite! Try again.                      warm             yes
+  voStuck2      x is still locked in!                      gentle           yes
+  voEndAll      Amazing! You freed x every time!           big and happy    yes
+  voEndMost     Great job! You freed x in most rounds.     big and happy    yes
+  voEndSome     Good try! Play again to free them all.     warm             yes
+  voStep1       Good step! Keep going.                     warm             yes
+  voStep2       Nice move! Now the next step.              warm             yes
