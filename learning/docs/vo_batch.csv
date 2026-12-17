@@ -51,7 +51,7 @@ vo153,"Now, let's use equations to solve real-life problems."
 vo087,ज़िप्पी needs to move some treasure boxes across the castle!
 vo088,"There are two delivery carts, but they charge differently."
 vo089,Here are their charges.
-vo090,At what number of boxes will both carts cost the same?
+vo090,For how many boxes will both carts cost the same?
 vo091,Let's call the number of boxes x.
 vo092,Which equation shows that both carts cost the same?
 vo093,Let's find Cart A's total charge.
@@ -94,10 +94,10 @@ vo074,Divide both sides by two.
 vo179,The secret number is seven.
 vo121,ज़िप्पी is watching a race between two runners!
 vo122,Here are the two runners.
-vo168,When will both runners have covered the same distance?
+vo168,When will both runners be the same distance from the start?
 vo124,Let's call the time x hours.
 vo125,Which equation shows when their distances are equal?
-vo126,Let's write the distance covered by each runner.
+vo126,Let's write each runner's distance from the start.
 vo169,Their distances are equal.
 vo170,"So, the equation is zero point five x plus one point two equals zero point two x plus two point four."
 vo128,"Now, let's solve it together."
@@ -105,4 +105,4 @@ vo171,Subtract zero point two x from both sides.
 vo172,"Now, subtract one point two from both sides."
 vo130,Divide both sides by zero point three.
 vo132,Let's watch the race!
-vo134,"After four hours, both runners will be at the same distance."
+vo134,"After four hours, both runners will be at the same point."

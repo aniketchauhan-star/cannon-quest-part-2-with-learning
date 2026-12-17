@@ -1900,7 +1900,7 @@
     } else begin();
   }
 
-  // The game is paused (its menu or screens list open): the line being said holds where it is (a recording
+  // The game is paused (its menu open): the line being said holds where it is (a recording
   // stops at its place, the device voice is cut off at the word it had got to), and goes on from there
   // when the game does. Its safety timers stop meanwhile, so a pause never cuts it short.
   var speechPaused = false;

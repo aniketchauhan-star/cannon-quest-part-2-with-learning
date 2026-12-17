@@ -2,7 +2,7 @@
  * Zippy's Crown Quest, Part 2: Q9, the castle race. A word problem after the treasure chest (storyboard "The
  * Castle Race … Conclusion", 9 panels, 2026-12-09): Zippy watches two runners, Runner A 1.2 km ahead at the
  * start and running 0.5 km an hour, Runner B 2.4 km ahead and running 0.2 km an hour. The child picks the
- * equation that says when they have covered the same distance, 0.5x + 1.2 = 0.2x + 2.4, it is
+ * equation that says when they are the same distance from the start, 0.5x + 1.2 = 0.2x + 2.4, it is
  * solved together, and the race is run: after 4 hours both are 3.2 km along (x = 4 is not checked: the
  * storyboard's panel 8, removed in the review of 2026-12-15, "remove checking from q4"). The race is followed
  * along the track, the wall and the lanes sliding by, so that after 4 hours the start line is far behind

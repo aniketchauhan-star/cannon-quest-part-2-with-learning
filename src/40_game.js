@@ -858,7 +858,7 @@ async function learnFirst() {
   buildScene();
 }
 // The cannon game's own start screen: the first screen when the learning doesn't come first (it has been played in this
-// visit, ?learn=0 leaves it out, or it never came). The scene fades in while the title plays its intro, and the Play
+// visit, or it never came). The scene fades in while the title plays its intro, and the Play
 // button pops in; then the rest of the game is fetched while the player looks at it
 async function startScreen() {
   await Pics.load(Pics.TITLE, 8); // usually in already: they have been downloading since the page's <head>

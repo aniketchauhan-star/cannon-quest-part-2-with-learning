@@ -72,11 +72,11 @@ window.CONTENT = {
     alarm: T("grumbleAlarm"),
   },
 
+  // (No Skip, Back, screens list, replay or chapter list since 2026-12-17: asked that day, "remove this skip
+  // button… remove dev tools". Their words went with them.)
   ui: {
-    back: T("uiBack"),
     next: T("uiNext"),
     tried: T("uiTried"),
-    skip: T("uiSkip"),
     close: T("uiClose"),
     paused: T("uiPaused"),
     resume: T("uiResume"),
@@ -84,9 +84,6 @@ window.CONTENT = {
     sfx: T("uiSfx"),
     voice: T("uiVoice"),
     reducedMotion: T("uiReducedMotion"),
-    chapters: T("uiChapters"),
-    screens: T("uiScreens"), // the list in the top left corner (read by screen readers)
-    replay: T("uiReplay"),
     // Part 2: the Choose box of a blank (□: Part 1's answer box with a ?, its answers golden tiles that drop
     // out of it; chooseLabel is what screen readers call it). (The pans' "Left side" and "Right side" names
     // and the "1 unit" tag were taken out: review of 2026-12-04.)
@@ -104,32 +101,6 @@ window.CONTENT = {
     balanceLevel: T("uiBalanceLevel"),
     balanceTipped: T("uiBalanceTipped"),
   },
-
-  // Every screen of the quest, in order: the list in the top left corner jumps to any of them (and
-  // shows which one is on). id = where it starts; n = the badge in front of its name.
-  screens: [
-    { id: "intro", n: "★", title: T("screenIntro") },
-    { id: "B1", n: "1", title: T("screenB1") },
-    { id: "B2", n: "2", title: T("screenB2") },
-    { id: "B3", n: "3", title: T("screenB3") },
-    { id: "Q6", n: "4", title: T("screenQ6") },
-    { id: "Q7", n: "5", title: T("screenQ7") },
-    { id: "Q8", n: "6", title: T("screenQ8") },
-    { id: "Q9", n: "7", title: T("screenQ9") },
-    { id: "finale", n: "♛", title: T("screenFinale") },
-  ],
-
-  // Chapter select (menu). id = where the chapter starts.
-  chapters: [
-    { id: "intro", title: T("chapterIntro"), sub: T("chapterIntroSub") },
-    { id: "B1", title: T("chapterB1"), sub: T("chapterB1Sub") },
-    { id: "B3", title: T("chapterB3"), sub: T("chapterB3Sub") },
-    { id: "Q6", title: T("chapterQ6"), sub: T("chapterQ6Sub") },
-    { id: "Q7", title: T("chapterQ7"), sub: T("chapterQ7Sub") },
-    { id: "Q8", title: T("chapterQ8"), sub: T("chapterQ8Sub") },
-    { id: "Q9", title: T("chapterQ9"), sub: T("chapterQ9Sub") },
-    { id: "finale", title: T("chapterFinale"), sub: T("chapterFinaleSub") },
-  ],
 
   /*
    * Part 2's balances (js/flow.js). crown = each crown's hidden mass (x). pans = what is on each pan to begin
@@ -343,7 +314,7 @@ window.CONTENT = {
       box: { src: "assets/carts/box.webp", w: 480, h: 367 },
       coin: { src: "assets/props/coin.webp", w: 222, h: 220 },
       zippyTalk: { src: "assets/zippy/pose-talk.webp", w: 560, h: 580 }, // 1: "Zippy needs to move…"
-      zippyThink: { src: "assets/zippy/pose-think.webp", w: 560, h: 580 }, // 4: "At what number of boxes…?"
+      zippyThink: { src: "assets/zippy/pose-think.webp", w: 560, h: 580 }, // 4: "For how many boxes…?"
       zippyPoint: { src: "assets/zippy/pose-point.webp", w: 560, h: 580 }, // 5: "Let's call the number of boxes x."
       zippyCheer: { src: "assets/zippy/pose-cheer.webp", w: 560, h: 580 }, // 10: "Both carts cost the same…"
     },

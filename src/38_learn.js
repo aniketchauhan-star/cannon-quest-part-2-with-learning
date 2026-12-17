@@ -19,8 +19,9 @@
 //    under the frame and the frame fades out onto it, empty (close); the question board then says the two lines
 //    that lead into the cannon game (learnFirst: voBridge1, voBridge2) and the cannon game starts as ever.
 //  - Once a visit, like the tutorial: Home (the page again, in this visit) goes straight to the cannon game's own
-//    start screen. ?learn=0 leaves it out (for testing). A chapter link, index.html#Q6, makes the learning's Play
-//    start at that chapter (its screens: intro, B1–B3, Q6–Q9, finale), and ?qa=1 / ?sound=0 / ?lan= reach it too.
+//    start screen. It always plays, from its start: no link leaves it out or starts it at a chapter (the user,
+//    17 Dec 2026: "remove dev tools"; until then ?learn=0 left it out, and index.html#Q6 started it at Q6).
+//    ?sound=0 and ?lan= reach it too.
 //  - Messages: { cq: 'here' | 'hello' | 'play' | 'done' } from the frame ('here' from the top of its page, as it
 //    begins to load; 'hello' once its scripts have run; 'play' as its Play is tapped; each is checked to come from
 //    the frame). If the learning never comes, the cannon game shows its own start screen instead (lost): its page
@@ -33,15 +34,15 @@ const Learn = {
   // s: the frame's fade out; how long it is waited for to say here once its page has loaded, and hello once made
   FADE_OUT: 0.9, GRACE: 3, LOST: 45,
   // is the learning played this time? (src/00_head.html asks the same before the first paint)
-  wanted() { return !G.learned && !this.missing && new URLSearchParams(location.search).get('learn') !== '0'; },
+  wanted() { return !G.learned && !this.missing; },
   // The frame, over the whole page, shown at once: the learning's own loading screen, then its start screen.
   // onTap: called inside the tap on its Play. Resolves true once its finale is over, or false if it never came
   open(onTap) {
     this.onTap = onTap;
-    const q = new URLSearchParams(location.search); q.delete('learn'); q.set('embed', '1');
+    const q = new URLSearchParams(location.search); q.set('embed', '1');
     const f = (this.el = document.createElement('iframe'));
     f.id = 'learn'; f.className = 'on'; f.title = T('learnTitle'); f.setAttribute('allow', 'autoplay *; fullscreen *');
-    f.src = 'learning/index.html?' + q.toString() + location.hash;
+    f.src = 'learning/index.html?' + q.toString();
     const over = new Promise((res) => (this.ended = res));
     // a page has loaded in it (not the blank one a frame starts with): the learning's said here long before. Its keys
     // (Enter or Space for Play) work from now on, without a first tap

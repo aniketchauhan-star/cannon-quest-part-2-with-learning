@@ -334,7 +334,7 @@ body.solving.eb-scene .eq-board {
 
 /* Back and Next, a step at a time (js/flow.js, CQ.beats): while the story runs on, unseen, to the step
    asked for (CQ.ff, js/engine.js), nothing takes a transition, so what has changed is simply there when
-   the step begins. */
+   the step begins. (Unused since Back and Next were taken out, 2026-12-17: the run on never starts now.) */
 html.ff *,
 html.ff *::before,
 html.ff *::after {

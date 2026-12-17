@@ -1,2 +1,5 @@
 .DS_Store
 recordings/
+.claude/
+.claude 2/
+suggested voice.mp3

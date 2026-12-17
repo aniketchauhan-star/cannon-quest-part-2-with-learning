@@ -1,19 +1,13 @@
 /*
  * Zippy's Crown Quest: boot + title screen.
- * Chapter links (handy for teachers): index.html#B2 makes Start begin at that checkpoint
- * (intro, B1–B3 for the balances, Q6–Q9 for the word problems, finale).
- * ?cp=B2 does the same when opened locally.
+ * Play always starts the story at the intro. (Chapter links, index.html#B2 or ?cp=B2, started it at a
+ * chapter until 2026-12-17: asked that day, "remove dev tools".)
  */
 (function () {
   "use strict";
   const CQ = window.CQ;
   const C = () => window.CONTENT;
   const params = new URLSearchParams(location.search);
-  const linkCp = () => {
-    const h = (location.hash || "").replace(/^#/, "");
-    const cp = params.get("cp") || h;
-    return CQ.flow.ORDER.includes(cp) ? cp : null;
-  };
 
   // ------------------------------------------------------------------ the title screen
   // The temple, with only its characters coming in, in an opening like a film (asked 2026-11-06; about 10
@@ -35,8 +29,8 @@
   // crown quest/tools/make_title.swift and tools/make_scene_art.py (in git: da54eb3^) so the title looks like the old title screen, but
   // sharp. Zippy and Grumble are the game's own (asked 2026-12-01: "use the same zippy and grumble in the
   // starting screen"): Part 2's sprite sheets, the very frames the game shows (ZIPPY and GRUMBLE, below).
-  // The play button (or Enter) starts the game afresh from the intro (a chapter link like #B2 starts at
-  // that chapter instead). Saved progress and the "first time" hints are reset; settings are kept.
+  // The play button (or Enter) starts the game afresh from the intro. Saved progress and the "first time"
+  // hints are reset; settings are kept.
   const TITLE = { P: 1400, ox: 960, oy: 486, zoom: 1.04 }; // the perspective (px), its vanishing point, and a touch of zoom so the edges never show as the scene turns
   const K = () => CQ.W / IMAGES.tPlate.w; // background px -> stage px
   const st = (x, y) => ({ x: x * K(), y: y * K() });
@@ -314,7 +308,7 @@
         `<img src="${IMAGES.startButton.src}" alt="" draggable="false">`,
         C().title.start, // read by screen readers only
         root,
-        () => this.go(linkCp() || "intro", { reset: true })
+        () => this.go("intro", { reset: true })
       );
       CQ.box(this.startBtn, PLAY_AT.x - pw / 2, PLAY_AT.y - ph / 2, pw, ph);
       this.startBtn.classList.add("t-hidden");
@@ -897,7 +891,7 @@
   // whole screen at once. Embedded, the game boots as it does on its own: its loading screen, then its title
   // screen and its opening. Its Play tells the page at once, inside the tap (play: called straight into the page
   // where the browser allows it, one origin, and said as a message too), so the page can open its own sound in
-  // that same tap; then the story begins as ever (at the intro, or a chapter link's chapter, ../index.html#Q6).
+  // that same tap; then the story begins as ever, at the intro.
   // At the finale's end, where Play again would come, the page is told the learning is over (done) and takes it
   // from there. Messages to the page: { cq: "here" (index.html, as it begins to load) | "hello" | "play" | "done" }.
   const EMBED = params.get("embed") === "1" && window.parent !== window;
@@ -986,7 +980,7 @@
       // for automated tests: straight into the game (no sound until a tap)
       open();
       CQ.title.finish();
-      return CQ.title.go(linkCp() || "intro");
+      return CQ.title.go("intro");
     }
     // Straight into the start screen and its opening, out of the dark of the loading screen (asked
     // 2026-11-15: "fir load screen come then start screen come please fix this"; there used to be a screen

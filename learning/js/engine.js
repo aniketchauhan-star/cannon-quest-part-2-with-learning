@@ -278,7 +278,9 @@
   };
 
   // ------------------------------------------------------------------ running on (Back and Next, a step at a time)
-  // Back and Next (top right) go one step of the story at a time (asked 2026-12-08: "next and back button
+  // (Unused since 2026-12-17: Back and Next went with the other corner buttons, "remove dev tools", and
+  // nothing else starts a run on, so CQ.ff.on stays false. Kept: it is woven through every scene's script.)
+  // Back and Next (top right) went one step of the story at a time (asked 2026-12-08: "next and back button
   // work like the 1-1 interaction back and forward… no need to next full screen and backscreen"): the
   // screen is set up afresh and its story runs on at once, unseen and unheard, through the steps before
   // the one asked for (js/flow.js, CQ.beats), which then plays as ever. While it runs on (CQ.ff.on) every
@@ -376,7 +378,7 @@
     ambience: (on) => safe(() => A() && A().ambience(on)),
     duck: (on) => safe(() => A() && A().duck(on)),
     stopSpeech: () => safe(() => A() && A().stopSpeech()),
-    // the voice holds where it is while the game is paused (a menu or the screens list open: CQ.pauser),
+    // the voice holds where it is while the game is paused (the menu open: CQ.pauser),
     // and goes on from there
     pauseSpeech: () => safe(() => A() && A().pauseSpeech && A().pauseSpeech()),
     resumeSpeech: () => safe(() => A() && A().resumeSpeech && A().resumeSpeech()),
@@ -428,7 +430,7 @@
     return t;
   }
   CQ.sleep = (ms) => (CQ.ff.on ? Promise.resolve() : new Promise((r) => setTimeout(r, ms))); // (no time while the story runs on: CQ.ff)
-  // The game's clock: the time on the wall less the time spent paused (a menu or the screens list open:
+  // The game's clock: the time on the wall less the time spent paused (the menu open:
   // CQ.pauser). The story's beats are timed by it, so none of them runs on while the game waits: a beat's
   // wait (CQ.run.wait), a line's 15 s cap and a line read without a voice (CQ.caption).
   CQ.clock = {
@@ -1199,19 +1201,18 @@
   // While a voice line is being said, the game takes no tap, drag or key on anything in it: the line is
   // said, the things it names come with their words, and the child's turn begins when it has ended (asked
   // 2026-11-26: "make sure the things will happen when the voice end then user can do interaction"). The
-  // hint hand (CQ.hand) and the idle help (CQ.idle) wait for it too. Always there: the screens list and
-  // replay (top left), Skip, the question bar (a tap hears the line again), Back, open panels and the title
-  // screen; Next too in a test build (?qa=1), and → / PageDown for teachers. A press begun while a line was
-  // being said is not taken when it ends either (its click). With the voice off there is nothing to wait for.
+  // hint hand (CQ.hand) and the idle help (CQ.idle) wait for it too. Always there: the question bar (a tap
+  // hears the line again), open panels and the title screen. A press begun while a line was being said is
+  // not taken when it ends either (its click). With the voice off there is nothing to wait for.
   CQ.turn = {
-    FREE: "#title, #modal, .nav, .nav-list, .skip, .caption, .back-btn",
+    FREE: "#title, #modal, .caption",
     // the child may act now: no line is being said (or a panel is open, and the story waits anyway)
     open() {
       return !CQ.audio.speaking() || !!(CQ.pauser && CQ.pauser.count);
     },
     free(el) {
       if (!el || !el.closest || !el.closest("#stage")) return true; // (not the game's: the page itself)
-      return !!el.closest(this.FREE) || !!(CQ.qa && el.closest(".next-btn"));
+      return !!el.closest(this.FREE);
     },
     // Resolves when no line is being said.
     quiet() {
@@ -1257,15 +1258,15 @@
       },
       true
     );
-    // the keys that act in the game (a press on a tile, a bar, a box; Next and Back)
-    const GAME_KEYS = ["Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown"];
+    // the keys that act in the game (a press on a tile, a bar, a box, Next)
+    const GAME_KEYS = ["Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
     document.addEventListener(
       "keydown",
       (e) => {
         held = false;
-        // paused (the menu or the screens list open): the game takes no key; the open panel takes its own,
-        // and Escape and Tab do their work
-        const inPanel = e.target && e.target.closest && e.target.closest("#modal, .nav-list, .nav");
+        // paused (the menu open): the game takes no key; the open panel takes its own, and Escape and Tab
+        // do their work
+        const inPanel = e.target && e.target.closest && e.target.closest("#modal");
         if (CQ.pauser && CQ.pauser.count && GAME_KEYS.includes(e.key) && !inPanel) return stop(e);
         if ((e.key === "Enter" || e.key === " ") && !T.open() && !T.free(e.target)) stop(e);
       },

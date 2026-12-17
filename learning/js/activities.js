@@ -174,7 +174,7 @@
   // sparkles, stars twinkling round it and a wave of light running through its letters now and then; he
   // dances for four bars (8 s), then holds his pose, fist up and laughing; and the Play again button pops
   // up under him, breathing gently, to play the quest again from the start.
-  // Nothing else: the corner buttons (the screens list, Play this screen again) stay as everywhere.
+  // Nothing else (no buttons in the corners anywhere since 2026-12-17).
   // Smooth: the frames sit side by side on one strip behind a window, and the strip slides (transform
   // only: nothing is redrawn), each frame landing on a whole pixel; the frame on show is worked out from
   // the clock at every screen refresh, so a late refresh never slows the dance or puts it out of step.

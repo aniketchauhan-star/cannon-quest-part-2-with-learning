@@ -8,7 +8,7 @@ disagree, the **standing decisions** at the end win: the user made them on revie
 
 | Skill | Crown Quest |
 |---|---|
-| `Flow.wait / anim / once` (the scene clock) | `CQ.run` (`R.wait(ms)`, `R.when(promise)`, `R.hold(ms)`). A chapter jump or replay cancels it (`CQ.run.restart`), so every beat awaits through it |
+| `Flow.wait / anim / once` (the scene clock) | `CQ.run` (`R.wait(ms)`, `R.when(promise)`, `R.hold(ms)`). A new start (the title's Play, the finale's Play again) cancels it (`CQ.run.restart`), so every beat awaits through it |
 | `K.say(key, mood, along)` | `CQ.say(id, { advance })`: `"auto"` / `"hold"` move on by themselves; `"none"` for an instruction the child answers |
 | `K.onPhrase(key, phrase, fn)` | `onSaid(CQ.T(id), phrase, fn)` / `await R.when(untilSaid(text, phrase))` in `js/flow.js`; `CQ.caption.when(text, phrase)` elsewhere. The phrase must be an exact, case-sensitive piece of the line; it fires as the voice begins the phrase's last word (with no voice, when a voice would) |
 | Cues in the step data | `js/content.js`: balance steps `glowOn` (+ `keep`), `countOn`, `rowOn`, `groupsOn`, `groupsRightOn`, `removeOn`, `check.checkOn`; a level's `tapOn`, `barOn`, `levelOn`, `crownOn`; equation steps `rowOn`, an equation's `eqOn`, `introOn` |
@@ -23,8 +23,8 @@ disagree, the **standing decisions** at the end win: the user made them on revie
 | `K.praise()` | confetti and its sound (`praise()` in `js/activities.js`; `CQ.fx.confetti` + `CQ.audio.play("confetti")`) |
 | `T('key')`, `locales.json` | `CQ.T(id)` over `js/content.js` (lines, ui, levels, equations) |
 | `voiceOver.en.files` | `js/vo_lines.js` + `assets/vo/` (see `crown quest/docs/VOICEOVER.md`) |
-| `reset()` / `stage(i)` | `resetScene(cp)` in `js/flow.js`: a jump from the screens list opens on a true board |
-| Skip / Replay | → or PageDown (and Next with `?qa=1`) skips a line; the screens list and replay button sit top left |
+| `reset()` / `stage(i)` | `resetScene(cp)` in `js/flow.js`: each screen opens on a true board |
+| Skip / Replay, the page bar | None: no Skip, no replay, no screens list, and no key skips a line (see the standing decisions) |
 
 ## How Part 2 keeps the skill
 
@@ -69,6 +69,11 @@ disagree, the **standing decisions** at the end win: the user made them on revie
   answer of a set adds praise (confetti).
 - **The instruction is never repeated** after a miss; the hand nudge alone helps (review, 2026-11-07).
 - **Narrated screens move on by themselves.** There is no Next except between equations (user, 2026-11-23).
+- **No Skip, no buttons in the corners, no jumping** (user, 2026-12-17: "remove this skip button no need
+  skip and remove these buttons and skip and other 2 corner from all game whole game"; the testing
+  shortcuts too: chapter links, `?qa=1`, the pause menu's chapter list, → / PageDown). The skill's Skip,
+  Replay and page bar do not apply: the story plays in order from the intro, and Esc pauses it.
+  `CQ.beats` and `CQ.ff`, which drove the old Back and Next, are still in the code, unused.
 - **Captions:** the whole line sits in one bar sized to it and is typed word by word with the voice
   (2026-11-18/19). It is not split into a piece per sentence.
 - **Zippy is not the narrator.** The skill's mood rule covers his reactions (celebrating a win, eek on a

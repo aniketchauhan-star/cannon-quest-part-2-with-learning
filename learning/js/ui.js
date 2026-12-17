@@ -1,8 +1,10 @@
 /*
  * Zippy's Crown Quest: user interface.
- * Crowns, captions + narration, Next/Back, speech bubbles, comic sound words, name bursts, the
- * spotlight and "look here", hand demos, the screens list and the menu, right/wrong answers and the
- * balances' equation board.
+ * Crowns, captions + narration, Next, speech bubbles, comic sound words, name bursts, the spotlight
+ * and "look here", hand demos, the pause menu, right/wrong answers and the balances' equation board.
+ * No buttons in the corners (asked 2026-12-17: "remove this skip button no need skip… remove dev
+ * tools"): no Skip, no screens list, no replay, no Back and Next at the top; the story plays from its
+ * start, in order.
  */
 (function () {
   "use strict";
@@ -13,9 +15,7 @@
   const ICON = {
     restart:
       '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M29 6l9 8-11 5z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
-    menu: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 13h28M10 24h28M10 35h28" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>',
     next: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8l26 16-26 16z" fill="currentColor" stroke="#6B3E00" stroke-width="3.5" stroke-linejoin="round"/></svg>',
-    back: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 8L7 24l26 16z" fill="currentColor" stroke="#6B3E00" stroke-width="3.5" stroke-linejoin="round"/></svg>',
   };
   CQ.ICON = ICON;
 
@@ -150,14 +150,12 @@
       this.modal = modal;
       CQ.caption.build(uiLayer);
       CQ.next.build(uiLayer);
-      CQ.nav.build(uiLayer);
       CQ.spot.build(overlay);
       CQ.focus.build();
       CQ.hand.build(uiLayer);
       CQ.eqBoard.build(uiLayer);
       CQ.menu.build(modal);
       CQ.veil.build(CQ.stage.el);
-      this.skip = button("pill skip hidden", `${C().ui.skip} ⏭`, C().ui.skip, uiLayer, () => CQ.flow && CQ.flow.skipIntro());
     },
     // Remove every transient piece of UI (used when a level or chapter starts).
     // opts.keepSpot: the spotlight stays on (a new level set up while Zippy peeks: js/flow.js, outro);
@@ -166,8 +164,6 @@
       const keepSpot = !!(opts && opts.keepSpot);
       CQ.caption.hide(true);
       CQ.next.clear();
-      CQ.nav.dodging = 0;
-      CQ.nav.el.classList.remove("dodge");
       if (!keepSpot) CQ.spot.off(true);
       CQ.focus.off(true);
       CQ.soft.clear([keepSpot ? "spot" : null, opts && opts.keepSoft].filter(Boolean));
@@ -177,7 +173,6 @@
       // and anything a step left behind when a chapter jump cut it short
       this.layer.querySelectorAll(".comic, .nameburst, .bubble, .flyer, .answer-tick").forEach((e) => e.remove());
       this.overlay.querySelectorAll(".flyer").forEach((e) => e.remove());
-      this.skip.classList.add("hidden");
     },
   };
 
@@ -392,6 +387,9 @@
   // an equation true is its solution. / So, x = 5!": "text panel ko thda lamba krdo..neeche So, x=5. ajeeb
   // lgra").
   // (both end at 1600 since 2026-12-04: 34 px short of Back and Next at the top right, .nav-steps)
+  // The corner buttons are gone since 2026-12-17 (the buttons at the top left, Back and Next, Skip: js/flow.js,
+  // CQ.beats); the bar keeps the room and the reach it had beside them, so every line still sits where it was
+  // reviewed.
   const CAP_SCENE = { from: 470, to: 1600 };
   const CAP_DARK = { from: 364, to: 1600 };
   const CAP_DARK_BY = ["solve", "activity"];
@@ -800,8 +798,8 @@
   //   (both: plus CQ.PACE.breath)
   //   advance 'none': show + speak and return at once (an instruction while the child acts)
   // With the voice off, the caption gets time to be read instead. The clock stops while a menu is open,
-  // the page is hidden, or the child is replaying the line (🔊). Teachers can skip ahead with → (or a
-  // presenter clicker); notebook pages also have Back. Resolves 'next', or 'back' when Back was pressed.
+  // the page is hidden, or the child is replaying the line (🔊). Nothing skips a line (asked 2026-12-17:
+  // "no need skip… remove dev tools"; until then → or a presenter clicker skipped ahead). Resolves 'next'.
   //   opts.quiet: a prompt brought back after a hint is shown again but not said again
   //   opts.bar false: said, but not shown in the question bar (a character says it in its own speech bubble:
   //   CQ.caption.set)
@@ -829,7 +827,6 @@
     if (advance === "none") return null;
     const words = text.split(/\s+/).length;
     const busy = () => CQ.caption.busy;
-    const skip = CQ.next.listen({ back: opts.back });
     const timeline = (async () => {
       const t0 = CQ.clock.now();
       const r = await speech;
@@ -842,46 +839,30 @@
       await CQ.run.hold(look + CQ.PACE.breath, busy);
       return "next";
     })();
-    timeline.catch(() => {}); // a skipped or cancelled step has nothing left to do
-    try {
-      const res = await CQ.run.when(Promise.race([skip.promise, timeline]));
-      if (res !== "next") CQ.audio.stopSpeech(); // skipped ahead or went back
-      return res === "back" ? "back" : "next";
-    } finally {
-      CQ.next.unlisten(skip.id);
-    }
+    timeline.catch(() => {}); // a cancelled step has nothing left to do
+    await CQ.run.when(timeline);
+    return "next";
   };
 
-  // ------------------------------------------------------------------ pacing: Next, → and Back
-  // Narrated screens move on by themselves (see CQ.say). The Next button (bottom right) is shown only in
-  // practice, once an equation is solved, for the next one (asked 2026-11-23: "no need to tap always in the
-  // next button… need next button only 6 questions"; js/flow.js and activityPractice), and all the time in
-  // a test build (?qa=1). While a line is on it moves on to the next line at once (so do → and PageDown);
-  // at any other moment it goes on to the next part of the quest (CQ.flow.next). On formula screens Back
-  // (or ←) goes back a line.
-  CQ.qa = new URLSearchParams(location.search).get("qa") === "1";
+  // ------------------------------------------------------------------ pacing: Next
+  // Narrated screens move on by themselves (see CQ.say). The Next button (bottom right) is shown only once a
+  // word problem is won, for the screen after it (asked 2026-11-23: "no need to tap always in the next
+  // button… need next button only 6 questions"; js/carts.js, handOn). No key, button or link skips a line
+  // or jumps ahead (asked 2026-12-17: "remove dev tools"; until then → and PageDown skipped a line, and a
+  // test build, ?qa=1, showed Next on every screen).
   CQ.next = {
     seq: 0,
     build(ui) {
-      this.backBtn = button("wbtn back-btn hidden", "", C().ui.back, ui, () => this.fire("back"));
-      this.nextBtn = button("btn-wood next-btn hidden", `<span>${C().ui.next}</span>`, C().ui.next, ui, () => this.tapNext());
+      this.nextBtn = button("btn-wood next-btn hidden", `<span>${C().ui.next}</span>`, C().ui.next, ui, () => this.fire());
       this.resolver = null;
-      this.allowBack = false;
-      window.addEventListener("keydown", (e) => {
-        if (CQ.pauser.count) return; // a menu, Word Treasure or a question is open
-        if (e.key === "ArrowRight" || e.key === "PageDown") this.fire("next");
-        if (e.key === "ArrowLeft" || e.key === "PageUp") this.fire("back");
-      });
     },
-    listen(opts) {
+    // A wait for Next: its promise resolves when Next is tapped (unlisten(id) when the wait is over)
+    listen() {
       const id = ++this.seq;
-      this.allowBack = !!(opts && opts.back);
-      this.backBtn.classList.toggle("hidden", !this.allowBack);
       const promise = new Promise((res) => (this.resolver = res));
       return { id, promise };
     },
-    // The Next button: shown in practice once an equation is solved (and with ?qa=1 from the first chapter
-    // on); hidden on the finale (it has its own buttons).
+    // The Next button: shown once a word problem is won; hidden on the finale (it has its own buttons).
     showNext(on) {
       const hidden = this.nextBtn.classList.contains("hidden");
       if (on && hidden) {
@@ -899,27 +880,19 @@
       if (!r.width && !r.height) return null;
       return CQ.stage.toStage(r.left + r.width / 2, r.top + r.height * 0.12);
     },
-    tapNext() {
-      if (this.resolver) return this.fire("next"); // a line is on: the next line
-      if (CQ.pauser.count) return;
-      CQ.audio.play("ui.tap");
-      if (CQ.flow) CQ.flow.next(); // otherwise: the next part of the quest
-    },
     unlisten(id) {
       if (id === this.seq) this.clear(); // otherwise a newer screen is listening now
     },
     clear() {
       this.resolver = null;
-      this.allowBack = false;
-      this.backBtn.classList.add("hidden");
     },
-    fire(what) {
+    // Next tapped: the wait for it is over
+    fire() {
       if (!this.resolver) return;
-      if (what === "back" && !this.allowBack) return;
       CQ.audio.play("ui.tap");
       const r = this.resolver;
       this.resolver = null;
-      r(what === "back" ? "back" : "skip");
+      r("next");
     },
     // How long a screen stays after its line has been read, so children can look at it.
     lookTime(words) {
@@ -1396,130 +1369,6 @@
     },
   };
 
-  // ------------------------------------------------------------------ the screens list + replay (top left)
-  // Two wooden buttons in the top left corner, from the first screen on (asked 2026-11-06): the list of
-  // every screen of the quest (tap one to go straight there; the one on now is marked), and Play this
-  // screen again (it starts the screen on now from its beginning). While the list is open the game
-  // waits; a tap outside it, or Escape, closes it.
-  CQ.nav = {
-    build(ui) {
-      this.el = CQ.el("div", "nav hidden", ui);
-      this.listBtn = button("btn-wood nav-btn", ICON.menu, C().ui.screens, this.el, () => this.toggle());
-      this.replayBtn = button("btn-wood nav-btn", ICON.restart, C().ui.replay, this.el, () => this.replay());
-      this.listBtn.setAttribute("aria-haspopup", "true");
-      this.listBtn.setAttribute("aria-expanded", "false");
-      // top right: Back and Next (asked 2026-12-04: "add a next button and a back button. In upper corner"),
-      // a step of the story at a time: the line before or after, with what comes with it, or the child's
-      // turn before or after (asked 2026-12-08: "next and back button work like the 1-1 interaction back and
-      // forward no need to next full screen and backscreen"; until then they went to the screen before or
-      // after, from its beginning). js/flow.js, CQ.flow.step and CQ.beats. Hidden while the intro's Skip
-      // stands in that corner.
-      this.steps = CQ.el("div", "nav nav-steps hidden", ui);
-      this.prevBtn = button("btn-wood nav-btn nav-step", ICON.back, C().ui.back, this.steps, () => this.step(-1));
-      this.nextBtn = button("btn-wood nav-btn nav-step", ICON.next, C().ui.next, this.steps, () => this.step(1));
-      this.list = CQ.el("div", "panel nav-list hidden", ui);
-      this.list.setAttribute("role", "menu");
-      // the screens the list shows, and Back and Next step through: a screen the story passes by (js/flow.js,
-      // SHOW_ONLY; none now) only in a test build (?qa=1)
-      const passedBy = (CQ.flow && CQ.flow.SHOW_ONLY) || [];
-      this.screens = C().screens.filter((s) => CQ.qa || !passedBy.includes(s.id));
-      this.items = this.screens.map((s) => {
-        const b = button("nav-item", `<span class="ni-n">${s.n}</span><span class="ni-t">${CQ.rich(s.title)}</span>`, s.title, this.list, () => this.go(s.id));
-        b.setAttribute("role", "menuitem");
-        b.dataset.cp = s.id;
-        return b;
-      });
-      this.isOpen = false;
-      // a tap anywhere else closes the list
-      document.addEventListener(
-        "pointerdown",
-        (e) => {
-          if (this.isOpen && !e.target.closest(".nav-list, .nav")) this.close();
-        },
-        true
-      );
-      window.addEventListener(
-        "keydown",
-        (e) => {
-          if (e.key === "Escape" && this.isOpen) {
-            e.stopImmediatePropagation(); // (not the pause menu as well)
-            this.close();
-          }
-        },
-        true
-      );
-    },
-    show(on) {
-      this.el.classList.toggle("hidden", !on);
-      this.steps.classList.toggle("hidden", !on); // (the intro hides them again while its Skip is up: js/flow.js)
-      if (!on) this.close();
-    },
-    // Back / Next (top right): the step of the story before (d −1) or after (d 1) the one on now (js/flow.js)
-    step(d) {
-      if (!CQ.flow || !CQ.flow.canStep(d)) return;
-      this.close();
-      CQ.audio.play("ui.tap");
-      CQ.flow.step(d);
-    },
-    // Back and Next as they can be pressed now (at the first step of the quest there is none before it, at
-    // the finale none after it)
-    sync() {
-      if (!this.prevBtn || !CQ.flow) return;
-      this.prevBtn.disabled = !CQ.flow.canStep(-1);
-      this.nextBtn.disabled = !CQ.flow.canStep(1);
-    },
-    // the two buttons fade back while Zippy swings past their corner, and come back after (design review,
-    // 2026-11-23: "Zippy overlaps the HUD. In Level 2 the monkey covers the Menu and Restart buttons.
-    // Keep a safe zone around the HUD"); they can still be tapped
-    dodge(on) {
-      this.dodging = Math.max(0, (this.dodging || 0) + (on ? 1 : -1));
-      this.el.classList.toggle("dodge", this.dodging > 0);
-    },
-    // the screen on now is marked in the list
-    setCurrent(cp) {
-      this.current = cp;
-      this.items.forEach((b) => b.classList.toggle("now", b.dataset.cp === cp));
-      this.sync();
-    },
-    toggle() {
-      if (this.isOpen) this.close();
-      else this.open();
-    },
-    open() {
-      if (this.isOpen) return;
-      this.isOpen = true;
-      // just under the question bar (it grows for a long line), and never higher than styles.css has it
-      const cap = CQ.caption.el;
-      this.list.style.top = cap.classList.contains("hidden") ? "" : Math.max(178, cap.offsetTop + cap.offsetHeight + 15) + "px";
-      this.list.classList.remove("hidden");
-      this.listBtn.setAttribute("aria-expanded", "true");
-      CQ.pauser.hold();
-      CQ.audio.play("ui.tap");
-      CQ.anim(this.list, [{ opacity: 0, transform: "translateY(-12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 220, easing: CQ.EASE.out, keep: false });
-      const now = this.items.find((b) => b.classList.contains("now"));
-      if (now) now.focus({ preventScroll: true });
-    },
-    close() {
-      if (!this.isOpen) return;
-      this.isOpen = false;
-      this.list.classList.add("hidden");
-      this.listBtn.setAttribute("aria-expanded", "false");
-      CQ.pauser.release();
-    },
-    go(cp) {
-      this.close();
-      CQ.audio.play("ui.tap");
-      if (CQ.flow) CQ.flow.chapter(cp);
-    },
-    replay() {
-      this.close();
-      if (!CQ.flow || !CQ.flow.current) return;
-      CQ.audio.play("ui.tap");
-      CQ.anim(this.replayBtn.querySelector("svg"), [{ transform: "rotate(0)" }, { transform: "rotate(360deg)" }], { duration: 500, easing: CQ.EASE.out, keep: false });
-      CQ.flow.chapter(CQ.flow.current);
-    },
-  };
-
   // ------------------------------------------------------------------ menu + settings
   CQ.settings = {
     data: { music: true, sfx: true, voice: true, reducedMotion: null },
@@ -1581,16 +1430,7 @@
         t.setAttribute("role", "switch");
         this.toggles[k] = t;
       });
-      CQ.el("h3", "sub-title", panel, c.chapters);
-      const grid = CQ.el("div", "chapter-grid", panel);
-      C().chapters.forEach((ch, i) => {
-        // (the maths in them, 3x + 2 = x + 12, written as everywhere else: the x in the maths font, as the
-        // screens list has it)
-        button("chapter", `<span class="ch-n">${i + 1}</span><span class="ch-t">${CQ.rich(ch.title)}</span><span class="ch-s">${CQ.rich(ch.sub)}</span>`, ch.title, grid, () => {
-          this.close();
-          CQ.flow.chapter(ch.id);
-        });
-      });
+      // (no list of chapters to jump to: asked 2026-12-17, "remove dev tools")
       button("wbtn close-btn", "", C().ui.close, panel, () => this.close());
       this.isOpen = false;
       window.addEventListener("keydown", (e) => {

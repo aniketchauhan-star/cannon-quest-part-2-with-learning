@@ -21,12 +21,13 @@
   document.head.appendChild(l); })();
 </script>
 <script>/* The first screen is the learning section's own start screen (src/38_learn.js; the user, 16 Dec 2026: "In starting, I
-   want learning section start screen"), unless it has been played in this visit (Home: cq.home) or ?learn=0 leaves it
-   out. Then the page is the learning's dark from the first paint (html.learning: the cannon game's screen is hidden
-   under the learning's frame), and nothing of the cannon start screen is preloaded, so the learning loads first.
+   want learning section start screen"), unless it has been played in this visit (Home: cq.home). (No link leaves it
+   out: ?learn=0 did until 17 Dec 2026, "remove dev tools".) Then the page is the learning's dark from the first paint
+   (html.learning: the cannon game's screen is hidden under the learning's frame), and nothing of the cannon start
+   screen is preloaded, so the learning loads first.
    Otherwise the cannon start screen is the first screen, and every picture on it is preloaded, first. */
 (function () {
-  var first = !/[?&]learn=0(&|$)/.test(location.search);
+  var first = true;
   try { if (sessionStorage.getItem('cq.home')) first = false; } catch (e) { /* (no storage) */ }
   if (first) { document.documentElement.classList.add('learning'); return; }
   ['bg_sky', 'bg_mount', 'bg_trees', 'bg_deck', 't_logo', 't_cannon', 'playbtn', 'x_cry'].forEach(function (n) {

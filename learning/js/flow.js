@@ -1,8 +1,8 @@
 /*
  * Zippy's Crown Quest: the story.
- * Checkpoints, save/continue, chapter jumps, and the script for the intro, the three balances and the
- * finale (the word problems: js/carts.js, js/targets.js, js/chest.js, js/race.js). The words are in
- * js/content.js.
+ * The screens, played in order from the intro (nothing jumps between them: asked 2026-12-17), and the
+ * script for the intro, the three balances and the finale (the word problems: js/carts.js,
+ * js/targets.js, js/chest.js, js/race.js). The words are in js/content.js.
  */
 (function () {
   "use strict";
@@ -19,7 +19,7 @@
   // Treasure", 2026-12-08) and the castle race (Q9: js/race.js; storyboard "The Castle Race … Conclusion",
   // 2026-12-09), and the finale. (Five equations with no balance, Q1–Q5, stood between the balances and the
   // word problems until the review of 2026-12-10: "Add the word problems instead of simple equations".)
-  // SHOW_ONLY: screens of the screens list the story passes by (none now).
+  // SHOW_ONLY: screens the story passes by (none now).
   const ORDER = ["intro", "B1", "B2", "B3", "Q6", "Q7", "Q8", "Q9", "finale"];
   const SHOW_ONLY = [];
   const CROWNS_AT = { intro: 0, B1: 0, B2: 1, B3: 2, Q6: 3, Q7: 4, Q8: 5, Q9: 6, finale: 7 };
@@ -34,22 +34,27 @@
 
   CQ.gen = 0;
 
-  // ------------------------------------------------------------------ steps of the story (Back and Next)
+  // ------------------------------------------------------------------ steps of the story
+  // Nothing steps through the story now: Back and Next (top right) went on 2026-12-17 with every other
+  // corner button and shortcut (asked: "remove these buttons… from all game whole game… remove dev
+  // tools"), so every screen plays from its start, in order, and the run on described below never starts
+  // (CQ.ff stays off). The steps are still marked in the scripts and the run on is woven through them, so
+  // this is kept as it was.
   // Each screen's story is a run of steps: a line said, with what comes with it, or a turn of the child's.
   // A screen begins at its step 0; each step after it begins at a mark in the script (newStep(), below,
-  // and in the word problems' scripts), before its line or the child's turn. Back and Next (top right; js/ui.js, CQ.nav)
-  // go one step back or on (asked 2026-12-08: "next and back button work like the 1-1 interaction back and
-  // forward no need to next full screen and backscreen"): the screen is set up afresh and its story runs
-  // on, unseen and unheard, to the step asked for (CQ.ff, js/engine.js), which then plays as ever. On from
-  // a screen's last step is the next screen's first; back from a screen's first step is the last step of
-  // the screen before.
+  // and in the word problems' scripts), before its line or the child's turn. Back and Next went one step
+  // back or on (asked 2026-12-08: "next and back button work like the 1-1 interaction back and forward no
+  // need to next full screen and backscreen"): the screen was set up afresh and its story ran on, unseen
+  // and unheard, to the step asked for (CQ.ff, js/engine.js; goto, opts.beat), which then played as ever.
+  // On from a screen's last step was the next screen's first; back from a screen's first step was the last
+  // step of the screen before.
   // The child's answers that change what comes after them (the gold bar given, a word problem's first try
   // at its equation or its x: js/part2.js, CQ.choose, opts.once) are kept (took) and given again, in
-  // order, as the story runs on past them (given), so Back and then Next come back to where the child was.
-  // An answer given anew (after Back) takes the place of the ones from there on. One the child has never
-  // given (Next pressed while it waits) is the right gold bar, or no first try (it is worked through
-  // together, step by step). A screen begun afresh (the screens
-  // list, Replay, a restart, the story going on into it) forgets its answers.
+  // order, as the story runs on past them (given), so Back and then Next came back to where the child was.
+  // An answer given anew (after Back) took the place of the ones from there on. One the child had never
+  // given (Next pressed while it waited) was the right gold bar, or no first try (it is worked through
+  // together, step by step). A screen begun afresh (the title's Play, a restart, the story going on into
+  // it) forgets its answers.
   // To add to a script: `await newStep();` before each line, or turn of the child's, that is to be a step
   // of its own; and every wait in it through CQ.run, so the story can run on through it.
   CQ.beats = {
@@ -90,13 +95,11 @@
           CQ.ff.stop();
         }
       }
-      CQ.nav.sync();
     },
     // The next step of the screen begins (newStep).
     mark() {
       this.n++;
       if (CQ.ff.on && this.n >= this.want) CQ.ff.stop();
-      CQ.nav.sync();
       return CQ.run.when(null);
     },
     // the child has given v (kept, to be given again when the story runs on past it); the first one given
@@ -115,33 +118,21 @@
       this.at++;
       return e.v;
     },
-    // where Back and Next count from: the step under way, or the one the story is running on to
-    now() {
-      return CQ.ff.on ? this.want : this.n;
-    },
   };
   const newStep = () => CQ.beats.mark();
-  // the screen before id in the story (one the story passes by, SHOW_ONLY, is passed by)
-  function before(id) {
-    let i = ORDER.indexOf(id) - 1;
-    while (i >= 0 && SHOW_ONLY.includes(ORDER[i])) i--;
-    return i >= 0 ? ORDER[i] : null;
-  }
 
   CQ.flow = {
     started: false,
     current: null,
-    jumping: false, // a Next-button jump is under way
-    arriving: false, // Zippy is sneaking back into a new level (see arrive)
     // opts.noVeil: the title screen's own transition already covers the change
-    // opts.beat: a step of the screen (Back and Next: step), or "last": its last step (CQ.beats)
+    // opts.beat: run on to a step of the screen, or "last": its last step (CQ.beats; nothing asks for one now)
     async goto(cp, opts) {
       opts = opts || {};
       if (!ORDER.includes(cp)) cp = "intro";
       CQ.run.restart();
       CQ.idle.disarm(); // (the help of the screen left behind never comes on the way to the next one)
       const stepping = opts.beat != null; // (a step back or on: no dip to dark, the step is simply there)
-      const veil = this.started && !opts.noVeil && !stepping; // a chapter jump or a restart mid-game: dip softly to dark and back
+      const veil = this.started && !opts.noVeil && !stepping; // Play again on the finale: dip softly to dark and back
       this.started = true;
       CQ.beats.begin(cp, stepping ? opts.beat : null);
       let start = ORDER.indexOf(cp);
@@ -165,12 +156,10 @@
           if (change) await outro();
           this.current = id;
           CQ.beats.enter(id, i > start);
-          // no Next button: the quest moves on by itself; only the equations bring it in, each solved one
-          // waiting for its tap (asked 2026-11-23: "no need to tap always in the next button… need next
-          // button only 6 questions"). A test build (?qa=1) keeps it, to jump ahead.
-          CQ.next.showNext(CQ.qa && id !== "finale");
-          CQ.nav.show(true); // the screens list and replay, top left
-          CQ.nav.setCurrent(id);
+          // no Next button: the quest moves on by itself; only a word problem won brings it in, waiting for
+          // its tap (asked 2026-11-23: "no need to tap always in the next button… need next button only 6
+          // questions"; js/carts.js, handOn)
+          CQ.next.showNext(false);
           CQ.store.set("progress", { cp: id });
           resetScene(id, { animate: change, keepSpot: change, carry });
           if (i === start && SNORE_AT.includes(id) && !stepping) CQ.grumble.snore(1); // a level begins: he snores once
@@ -187,38 +176,11 @@
         if (!(e instanceof CQ.CancelError)) console.error(e);
       }
     },
-    // Back (d −1) and Next (d 1), top right: the step of the story before or after the one on now (CQ.beats)
-    canStep(d) {
-      const id = this.current;
-      if (!id || (CQ.ff.on && CQ.beats.toLast)) return false; // (a screen still being counted: a moment)
-      if (d < 0) return CQ.beats.now() > 0 || !!before(id);
-      return id !== "finale";
-    },
-    step(d) {
-      if (!this.canStep(d)) return;
-      const id = this.current;
-      const at = CQ.beats.now(); // (pressed again while the story runs on to a step: from that step)
-      if (d < 0 && at <= 0) return this.goto(before(id), { beat: "last" });
-      return this.goto(id, { beat: at + d });
-    },
-    // Start a chapter from its beginning (menu, chapter links, Play again).
+    // Start a chapter from its beginning: the intro, from the title's Play, and from Play again on the
+    // finale when this game is played on its own (no jumping to a chapter: asked 2026-12-17, "remove dev
+    // tools")
     chapter(cp, opts) {
       return this.goto(cp, opts);
-    },
-    skipIntro() {
-      CQ.audio.stopSpeech();
-      this.goto("B1");
-    },
-    // The Next button when no line is on: the start of the next part of the quest. While Zippy is
-    // arriving in a level, it starts that level at once instead (skipping only his entrance).
-    next() {
-      const i = ORDER.indexOf(this.current);
-      if (i < 0 || i >= ORDER.length - 1 || this.jumping) return;
-      this.jumping = true; // one jump per tap, even when tapped twice quickly
-      setTimeout(() => (this.jumping = false), 1500);
-      let j = i + 1;
-      while (j < ORDER.length - 1 && SHOW_ONLY.includes(ORDER[j])) j++;
-      this.chapter(this.arriving ? this.current : ORDER[j]);
     },
   };
 
@@ -393,7 +355,7 @@
     z.pose("swing");
     CQ.audio.play("zippy.whee");
     if (!CQ.ff.on) setTimeout(() => CQ.audio.play("slide.up"), 300); // (no sound after a step run on to: CQ.ff)
-    await dodging(R.when(z.swingAway()));
+    await R.when(z.swingAway());
     // no fade to dark (asked 2026-11-09: "no need to come screen of transition"): the light closes in on
     // the tree and sleeping Grumble, the rest of the scene dims and blurs, and the next level is set up
     // there, unseen, while Zippy peeks out (arrive)
@@ -409,15 +371,10 @@
   // his vine, and the new level is simply there.
   async function arrive() {
     const z = CQ.zippy;
-    CQ.flow.arriving = true;
-    try {
-      z.offstage();
-      await R.wait(500);
-      await sneakBack({ lift: true });
-      z.pose("idle");
-    } finally {
-      CQ.flow.arriving = false;
-    }
+    z.offstage();
+    await R.wait(500);
+    await sneakBack({ lift: true });
+    z.pose("idle");
   }
   // Zippy's head leans out from behind the tree trunk, tilted (only his head since 2026-12-04; CQ.peek),
   // smiles ("hmm?"), blinks at Grumble twice with a funny "bwip-bwip" (asked 2026-11-09), goes back
@@ -444,16 +401,7 @@
     z.pose(opts.pose || "swing");
     CQ.audio.play(opts.sound || "zippy.whee");
     if (opts.giggle && !CQ.ff.on) setTimeout(() => CQ.audio.play("zippy.giggle"), 700);
-    await dodging(R.when(z.swingBack()));
-  }
-  // while Zippy swings past the top left corner, its buttons fade back (CQ.nav.dodge)
-  async function dodging(p) {
-    CQ.nav.dodge(true);
-    try {
-      return await p;
-    } finally {
-      CQ.nav.dodge(false);
-    }
+    await R.when(z.swingBack());
   }
   // "Look here!" (CQ.focus): what a line is about glows softly, and the rest of the scene fades back a
   // little and blurs, the whole balance staying bright. look(what) moves the glow there; look(null)
@@ -730,8 +678,8 @@
     const z = CQ.zippy;
     const g = CQ.grumble;
     const b = CQ.balance;
-    CQ.ui.skip.classList.remove("hidden");
-    CQ.nav.steps.classList.add("hidden"); // (Skip stands in their corner)
+    // (no Skip: the opening plays through, as the cannon game's does; asked 2026-12-17: "remove this skip
+    // button no need skip")
     z.offstage(); // (behind the tree, out of the picture: he peeks out first)
     CQ.world.dark.style.opacity = 0.92;
     CQ.screen.shade("dark", 2);
@@ -766,7 +714,7 @@
     z.pose("swing");
     CQ.audio.play("zippy.whee");
     if (!CQ.ff.on) setTimeout(() => CQ.audio.play("zippy.giggle"), 700);
-    await dodging(R.when(z.swingBack()));
+    await R.when(z.swingBack());
     z.pose("idle");
     // 2. the light on Grumble, sleeping peacefully beside the balance, then on the crowns he watches over
     await newStep();
@@ -813,8 +761,6 @@
     await R.wait(300);
     await R.when(z.home(700));
     z.pose("idle");
-    CQ.ui.skip.classList.add("hidden");
-    CQ.nav.steps.classList.remove("hidden");
   }
   // the crowns on both pans, left to right
   function crownsOn() {
@@ -1776,7 +1722,6 @@
     Q9: () => CQ.activityRace(),
     finale: runFinale,
   };
-  CQ.flow.ORDER = ORDER;
   // the screen the story goes on to after id (one it passes by, SHOW_ONLY, passed by): a word problem hands
   // its screen to it (js/carts.js, handOn)
   CQ.flow.after = (id) => {
@@ -1784,5 +1729,4 @@
     while (i < ORDER.length - 1 && SHOW_ONLY.includes(ORDER[i])) i++;
     return ORDER[i] || "finale";
   };
-  CQ.flow.SHOW_ONLY = SHOW_ONLY; // (the screens list leaves them out, unless ?qa=1: js/ui.js, CQ.nav)
 })();

@@ -71,8 +71,8 @@ into an equation and solved.
   treasure room, the race track); as the facts come, the scene fades to dark, so the cards, the
   equation, its help and its working have the screen to themselves; the scene comes back for the
   ending, where it plays its part
-- **Teacher-friendly.** A screens list and a replay button sit at the top left, chapter links
-  like `index.html#B2` jump straight in, and Esc pauses the game
+- **Nothing in the way.** No buttons sit in the corners, and nothing skips a line or jumps ahead: the
+  story plays in order from the intro (asked 2026-12-17). Esc pauses the game
 - **Runs anywhere.** Works offline from `index.html`, keeps a 16:9 stage on any screen, installs
   full screen on tablets, and supports reduced motion and a light mode for slow devices
 
@@ -131,11 +131,13 @@ npx serve .
 
 | Shortcut | What it does |
 |---|---|
-| `index.html#B2` | Start at a chapter: `intro`, `B1`–`B3` (the balances), `Q6` (the delivery carts), `Q7` (the target game), `Q8` (the treasure chest), `Q9` (the castle race), `finale` |
-| `?qa=1` | Show **Next** on every screen for testing |
 | `?sound=0` | No sound at all (for automated tests) |
 | `?lan=hi` | Play in that language, once `locales/locales.json` has it (English only so far) |
 | Esc | Pause, with Music, Sound effects, Voice and Reduced motion switches (the voice holds mid-line and goes on from there) |
+
+The testing shortcuts are gone (asked 2026-12-17, "remove dev tools"): no chapter links
+(`index.html#B2`), no `?qa=1`, no chapter list in the pause menu, and → or PageDown no longer skip a
+line. The game only plays from the start, in order.
 
 ## In Cannon Quest 2
 
@@ -148,9 +150,8 @@ in the top folder), and in that mode (`CQ.embed` in `js/main.js`):
   as it does on its own: its loading screen, then its title screen and its opening.
 - Its Play tells the cannon game at once, inside the tap (`CQ.embed.play()`: it calls `CQHost.play()`
   in the page where the browser allows it, one origin, and says `play` as a message too), so the cannon
-  game can open its own sound in that same tap. Then the story begins as ever, at the intro or at the
-  chapter in the link (`index.html#Q6` on the top page), with a fresh start every time (no saved
-  progress, no "seen" hints carried over). Embedded, it doesn't ask for full screen.
+  game can open its own sound in that same tap. Then the story begins as ever, at the intro, with a fresh
+  start every time (no saved progress, no "seen" hints carried over). Embedded, it doesn't ask for full screen.
 - At the end of its finale, where Play again would come, it stops its music and ambience and tells the
   cannon game it is done (`activities.js`). The cannon game then fades it out, and its question board
   says "We’ve balanced equations to collect crowns." and "Now, let’s use what we’ve learned to free x!".
@@ -189,7 +190,7 @@ crown-quest/
 │   ├── race.js           # Q9, the castle race: two runners, 0.5x + 1.2 = 0.2x + 2.4, and the race run
 │   ├── engine.js         # stage scaling, tweens, camera, dragging, pause, save
 │   ├── world.js          # jungle layers, Zippy, Grumble, the balance, gold bars
-│   ├── ui.js             # captions, hints, menu, screens list, the balances' working
+│   ├── ui.js             # captions, hints, the pause menu, the balances' working
 │   ├── activities.js     # the side view, rows written in, the finale
 │   ├── tiles.js          # the answer tiles of a Choose box
 │   ├── audio.js / voice.js / vo_lines.js   # sound, voice playback and word timings
@@ -219,8 +220,14 @@ history).
 - **No GSAP.** The project's animation rules ask for GSAP, bundled locally. Part 2 keeps the browser's
   own Web Animations API instead (decided in the QA of 2026-12-08), and follows the rest of those rules:
   only `transform` and `opacity` move, motion is time-based, things ease out as they come in and ease in
-  as they leave, there is a Skip button, reduced motion is honoured, and animations are cleaned up when
-  a screen ends.
+  as they leave, reduced motion is honoured, and animations are cleaned up when a screen ends.
+- **No Skip, no buttons in the corners.** The animation rules also ask for a Skip button. The user asked
+  for none (2026-12-17: "remove this skip button no need skip and remove these buttons and skip and
+  other 2 corner from all game whole game"), as the cannon game did on 26 Nov 2026. So there is no
+  Skip, no screens list, no replay button and no Back or Next at the top, and no key skips a line: the
+  story plays through, and Esc still pauses it. The one Next left is the one at the bottom right after
+  each word problem is won (asked 2026-11-23). The step engine that drove Back and Next (`CQ.beats`,
+  `CQ.ff`) is still in the code, unused.
 - **Word cues.** Each line's marks come as the voice says certain words of it (`glowOn`, `rowOn` and the
   rest, in `js/content.js` and `js/flow.js`). Those words are English pieces of the lines. A translation
   needs them in its own words too: a piece that isn't found in its line comes as the line begins.

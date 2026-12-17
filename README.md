@@ -72,9 +72,11 @@ missing.
 
 | Shortcut | What it does |
 |---|---|
-| `index.html?learn=0` | Leaves the learning section out and opens the Cannon Quest 2 start screen (for testing the cannon game) |
-| `index.html#Q6` | The learning section's Play starts it at a chapter: `intro`, `B1`–`B3`, `Q6`–`Q9`, `finale` |
-| `?qa=1`, `?sound=0`, `?lan=xx` | Reach the learning section too (see [learning/README.md](learning/README.md)) |
+| `?sound=0`, `?lan=xx` | Passed on to the learning section (see [learning/README.md](learning/README.md)) |
+
+There are no testing shortcuts and no buttons in the corners (asked 17 Dec 2026): `?learn=0`,
+chapter links such as `#Q6` and `?qa=1` are gone, so the game always starts at the learning
+section's intro and plays in order.
 
 ## How to play
 
