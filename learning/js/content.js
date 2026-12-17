@@ -415,11 +415,16 @@ window.CONTENT = {
    *     formChoices)
    *   5B q8Clue2Help: the same for Clue 2. 5C q8Same: both clues lit on "Both clues"; on "equation is" the
    *     two fractions fly together into the equation, and its = comes
-   *   6 q8Solve: the clues go (the equation by itself on the dark, as in Q6 and Q7), the equation glides up
-   *     to the middle, at the working's size, with no Zippy beside it (review of 2026-12-11: "Remove zippy
-   *     and equation will be in center"); then it is solved together, a row at a time, as Q6's (solve): both
-   *     sides times 15, the brackets multiplied out, 3x taken from both sides, then 5 added, then both
-   *     divided by 2. The lines are not on the storyboard: they say what each step does, q8S1 to q8S3
+   *   6 q8FindX: the clues go (the equation by itself on the dark, as in Q6 and Q7), the equation glides up
+   *     to the middle, with no Zippy beside it (review of 2026-12-11: "Remove zippy and equation will be in
+   *     center"), x lit on "value of x"; a Choose box of x (xChoices), a first try, as Q7's (asked
+   *     2026-12-17: "equation ke baad hum pehle x ki value pooch rhe the, glat kiya toh Let's do it
+   *     together"; until then Q8 went straight to solving it together). Right: on to 7. Wrong: q8Solve, the
+   *     equation shrinks to the working's size and it is solved together, a row at a time, as Q6's (solve):
+   *     both sides times 15, the brackets multiplied out, 3x taken from both sides, then 5 added, then both
+   *     divided by 2. The lines are not on the storyboard: they say what each step does, q8S1 to q8S3.
+   *     (xChoices: 7, and two slips: 14, 2x = 14 not divided by 2; 2, −5 taken to the other side as −5,
+   *     2x = 4)
    *   7 q8Done: the working goes, x = 7 with it, and the room comes back; Zippy jumps in pointing and the
    *     chest drops back in; as the line begins he says it in his speech bubble, "The secret number is 7."
    *     (review of 2026-12-15: his words in place of x = 7 over his head), its 7 lit on "is 7"; then the 7
@@ -442,7 +447,9 @@ window.CONTENT = {
       { name: "q8Clue1", parts: ["q8Clue1a", "q8Clue1b"], help: "q8Clue1Help", helpOn: "first clue", first: "x − 1", fraction: "[[x − 1|3]]", options: ["[[x − 1|3]]", "[[x − 1|5]]"] },
       { name: "q8Clue2", parts: ["q8Clue2a", "q8Clue2b"], help: "q8Clue2Help", helpOn: "second clue", first: "x + 3", fraction: "[[x + 3|5]]", options: ["[[x + 3|5]]", "[[x + 3|3]]"] },
     ],
+    ask: "x = □",
     x: "7",
+    xChoices: ["2", "7", "14"],
     solve: [
       { say: "q8S1", lit: [{ on: "denominators", what: "denominators", in: "eq" }], row: "{{15 ×}} [[x − 1|3]] = {{15 ×}} [[x + 3|5]]", rowOn: "Multiply" },
       { ask: "□(x − 1) = 3(x + 3)", options: ["3", "5"], answer: "5" },
@@ -456,7 +463,8 @@ window.CONTENT = {
     ],
     on: {
       zippy: "Zippy", chest: "locked treasure chest", clues: "two clues", cards: "two clues", both: "Both clues",
-      same: "same result", x: "secret number x", bothSame: "Both clues", equation: "equation is", seven: "is 7",
+      same: "same result", x: "secret number x", bothSame: "Both clues", equation: "equation is", valueX: "value of x",
+      seven: "is 7",
     },
     art: {
       // (the room without its banner, which sat under Back at the top right: room.webp, its bricks carried on
@@ -496,10 +504,15 @@ window.CONTENT = {
    *     storyboard: it says where the equation comes from, as Q6's q6Same): both cards lit on "distances
    *     are equal", and q9Same2: on "equation is" the two distances fly together into the equation, its =
    *     on "0.5x + 1.2 ="
-   *   7 q9Solve: the cards go (the equation by itself on the dark, as in Q6 to Q8), the equation glides up
-   *     to the middle at the working's size, with no Zippy beside it (as Q8's); then it is solved together,
-   *     a row at a time, as Q6's (solve): 0.2x taken from both sides, then 1.2, then both divided by 0.3;
-   *     q9S1, q9S1b and q9S3 are not on the storyboard: they say what each step does)
+   *   7 q9FindX: the cards go (the equation by itself on the dark, as in Q6 to Q8), the equation glides up
+   *     to the middle, with no Zippy beside it (as Q8's), x lit on "value of x"; a Choose box of x
+   *     (xChoices), a first try, as Q7's and Q8's (asked 2026-12-17: "equation ke baad hum pehle x ki value
+   *     pooch rhe the, glat kiya toh Let's do it together"; until then Q9 went straight to solving it
+   *     together). Right: on to 9. Wrong: q9Solve, the equation shrinks to the working's size and it is
+   *     solved together, a row at a time, as Q6's (solve): 0.2x taken from both sides, then 1.2, then both
+   *     divided by 0.3; q9S1, q9S1b and q9S3 are not on the storyboard: they say what each step does.
+   *     (xChoices: 4, and two slips: 0.4, 1.2 ÷ 0.3 with the point in the wrong place; 12, 1.2 added to
+   *     2.4 in place of taken from it, 0.3x = 3.6)
    *   (8, the storyboard's check of x = 4 for each runner: removed in the review of 2026-12-15, "remove
    *     checking from q4")
    *   9 q9Watch (not on the storyboard: it says what the race shows): the working goes and the track comes
@@ -538,7 +551,9 @@ window.CONTENT = {
         inX: "0.2x", inXChoices: ["0.2x", "x + 0.2"], distance: "0.2x + 2.4", distanceChoices: ["0.2x + 2.4", "2.4x + 0.2"],
       },
     ],
+    ask: "x = □",
     x: "4",
+    xChoices: ["0.4", "4", "12"],
     hours: 4, // (the race: the clock counts up to it)
     meet: "3.2", // km: where they meet (the finish line, under the flag)
     solve: [
@@ -552,7 +567,7 @@ window.CONTENT = {
     on: {
       zippy: "Zippy", race: "race", runners: "two runners", cards: "two runners", both: "both runners",
       same: "same distance", x: "x hours", each: "each runner", equal: "distances are equal", equation: "equation is",
-      equals: "0.5x + 1.2 =", watch: "race", after: "After 4 hours", bothDone: "both runners",
+      equals: "0.5x + 1.2 =", valueX: "value of x", watch: "race", after: "After 4 hours", bothDone: "both runners",
     },
     art: {
       track: { src: "assets/race/track.webp", w: 1920, h: 1080, wall: 622, lanes: [878, 1034] },

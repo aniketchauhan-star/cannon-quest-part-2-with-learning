@@ -2,9 +2,9 @@
  * Zippy's Crown Quest, Part 2: Q8, the locked treasure chest. A word problem after the target game
  * (storyboard "The Discovery … Unlock the Treasure", 7 panels, 2026-12-08): Zippy finds a chest locked with
  * a secret number, and two clues to it that give the same result. The child picks the equation that says
- * so, (x − 1)/3 = (x + 3)/5, and it is solved together: x = 7 opens the lock. Its screens and numbers are in
- * js/content.js (chest, with notes on each screen), its words in locales/locales.json (q8…), its place in
- * the story in js/flow.js, its look in chest.css.
+ * so, (x − 1)/3 = (x + 3)/5, then x (a first try: a wrong one is solved together), and x = 7 opens the lock.
+ * Its screens and numbers are in js/content.js (chest, with notes on each screen), its words in
+ * locales/locales.json (q8…), its place in the story in js/flow.js, its look in chest.css.
  * It is built from Q6's pieces (js/carts.js, CQ.wordKit), as Q7 is: pictures placed and moved, Zippy's
  * poses and his thought, the rooms of working and their Choose boxes, the hand-over to what comes next.
  * Every beat waits through CQ.run, and each line or turn of the child's is a step of its own (Back and
@@ -598,12 +598,12 @@
       }
     }
 
-    // ---- 6. Solve for x: the clues and the tag go, leaving the dark fade (the equation by itself, as in
-    // Q6 and Q7; the room has been away since 2), and the equation glides to the middle of the screen, at
-    // the working's size
-    // (js/carts.js, workSize), with nothing beside it (review of 2026-12-11: "Remove zippy and equation will
-    // be in center"); "Let's solve it together."; then it is solved together, one operation a step, each
-    // result a row with a blank, a Choose box (js/carts.js, solveSteps)
+    // ---- 6. Find x: the clues and the tag go, leaving the dark fade (the equation by itself, as in Q6 and
+    // Q7; the room has been away since 2), and the equation glides up to the middle of the screen and grows,
+    // with nothing beside it (review of 2026-12-11: "Remove zippy and equation will be in center"); x lit on
+    // "value of x"; the line said, a Choose box of x, a first try, as Q7's (asked 2026-12-17: "equation ke
+    // baad hum pehle x ki value pooch rhe the, glat kiya toh Let's do it together"; until then it was solved
+    // together straight away)
     await newStep();
     const W = rooms.C;
     {
@@ -612,12 +612,36 @@
       CQ.lit.off();
       await when(Promise.all([...S.cards, S.tag].map((e) => K.fadeOut(e, 550))));
       await when(K.sceneAside(S, roomBand, 700)); // (gone already, unless a jump came here)
-      W.fixed = K.workSize(W, Q.solve, K.SOLVE); // (all ten rows in view to the last: js/carts.js)
+      W.fixed = K.SIZE.hero; // (the equation by itself: one size in every word problem, js/carts.js)
       await K.moveRoom(W, K.SOLVE);
       await wait(K.TEMPO.beat);
-      await say("q8Solve", { advance: "auto", pause: 300 });
-      await K.solveSteps(W, Q.solve);
-      await wait(700);
+      say("q8FindX", { advance: "none" });
+      K.lightAlong("q8FindX", [{ on: on.valueX, what: "x" }], () => eqRow);
+      await untilEnd("q8FindX");
+      await K.litOff();
+      const ch = await K.askRow(W, Q.ask, Q.xChoices, Q.x, { once: true, cls: "p2-eq" });
+      const res = await when(ch.promise);
+      if (res.ok) {
+        // x found, the last answer of the set: confetti
+        ch.row.classList.add("final");
+        const c = CQ.centerOf(ch.row.cells[2] || ch.row.cells[0]);
+        CQ.fx.confetti(CQ.ui.layer, c ? c.x : 960, c ? c.y : 420, 44);
+        CQ.audio.play("confetti");
+        await wait(1000);
+      } else {
+        // Wrong: "Let's solve it together.", the equation gliding to the working's size (js/carts.js, workSize:
+        // every row in view to the last) as it is said; then it is solved together, one operation a step,
+        // each result a row with a blank, a Choose box (js/carts.js, solveSteps)
+        CQ.track("hint_shown", { level: Q.id, tier: 1, step: "solve" });
+        await wait(600);
+        await K.dropRows(W, [ch.row]);
+        await newStep();
+        const tog = say("q8Solve", { advance: "auto", pause: 300 });
+        await K.resize(W, K.workSize(W, Q.solve));
+        await when(tog);
+        await K.solveSteps(W, Q.solve);
+        await wait(700);
+      }
     }
 
     // ---- 7. Unlock the treasure: the working goes, x = 7 with it, and the room comes back; Zippy jumps in

@@ -51,16 +51,18 @@ into an equation and solved.
   Cart B: 3 coins and 5 a box). The child picks the equation that says both cost the same
   (2x + 9 = 5x + 3), then how many boxes make it true, and each cart's charge for 2 boxes checks it
 - **Zippy's target game.** Three rounds of x + 2 points each score the same as a final score of
-  x + 14. The child picks the equation 3(x + 2) = x + 14, solves it a row at a time, x = 4, and
-  Zippy's arrow flies into the bullseye
+  x + 14. The child picks the equation 3(x + 2) = x + 14, then x = 4, and Zippy's arrow flies into
+  the bullseye
 - **The locked treasure chest.** Two clues give the same result: subtract 1 from the number, then
   divide by 3; add 3 to it, then divide by 5. The child picks the equation (x − 1)/3 = (x + 3)/5,
-  solves it a row at a time, and the 7 flies into the padlock: the chest opens
+  then x = 7, and the 7 flies into the padlock: the chest opens
 - **The castle race.** Runner A starts 1.2 km ahead and runs 0.5 km an hour; Runner B starts 2.4 km
-  ahead and runs 0.2 km an hour. The child picks the equation 0.5x + 1.2 = 0.2x + 2.4, solves it a
-  row at a time, and the race is run, a clock counting the hours and the track sliding by, until both
+  ahead and runs 0.2 km an hour. The child picks the equation 0.5x + 1.2 = 0.2x + 2.4, then x = 4,
+  and the race is run, a clock counting the hours and the track sliding by, until both
   reach the finish line together, under the finish flag that stands still at the right
-- **Help when it is needed.** A wrong first answer is worked through together, a row at a time,
+- **Help when it is needed.** In every word problem, x is asked for once the equation is made, a
+  first try (asked 2026-12-17: Q8 and Q9 had gone straight to solving it together). A wrong first
+  answer is worked through together ("Let's solve it together."), a row at a time,
   one operation on both sides per step (the x term first, then the number), the whole working in view
   at one size; a wrong equation is built in a small calculation panel under each card, an instruction
   over its expression: on the carts from each cart's total, one row at a time;
@@ -88,9 +90,10 @@ into an equation and solved.
    number of boxes that makes it true. Tap **Next**.
 5. Play Zippy's target game: choose the equation that says the 3 rounds score as much as the final
    score, then x. Tap **Next**.
-6. Open the treasure chest: choose the equation the two clues make, then solve it. Tap **Next**.
-7. Watch the castle race: choose the equation for when both runners have gone as far, solve it and
-   check it. Tap **Next**.
+6. Open the treasure chest: choose the equation the two clues make, then the secret number x. Tap
+   **Next**.
+7. Watch the castle race: choose the equation for when both runners have gone as far, then x, the
+   hours they run. Tap **Next**.
 8. Watch Zippy dance in the finale.
 
 ## Tech stack

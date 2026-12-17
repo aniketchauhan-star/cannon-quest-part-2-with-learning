@@ -2,9 +2,10 @@
  * Zippy's Crown Quest, Part 2: Q9, the castle race. A word problem after the treasure chest (storyboard "The
  * Castle Race … Conclusion", 9 panels, 2026-12-09): Zippy watches two runners, Runner A 1.2 km ahead at the
  * start and running 0.5 km an hour, Runner B 2.4 km ahead and running 0.2 km an hour. The child picks the
- * equation that says when they are the same distance from the start, 0.5x + 1.2 = 0.2x + 2.4, it is
- * solved together, and the race is run: after 4 hours both are 3.2 km along (x = 4 is not checked: the
- * storyboard's panel 8, removed in the review of 2026-12-15, "remove checking from q4"). The race is followed
+ * equation that says when they are the same distance from the start, 0.5x + 1.2 = 0.2x + 2.4, then x (a
+ * first try: a wrong one is solved together), and the race is run: after 4 hours both are 3.2 km along
+ * (x = 4 is not checked: the storyboard's panel 8, removed in the review of 2026-12-15, "remove checking
+ * from q4"). The race is followed
  * along the track, the wall and the lanes sliding by, so that after 4 hours the start line is far behind
  * them, off the screen (review of 2026-12-15: "yh start line ke pass hi hai 4 hours mei"), while the finish
  * flag stands still at the right (review of 2026-12-16: "yh static hi rkhdo no animation"), with no sign
@@ -587,12 +588,12 @@
       }
     }
 
-    // ---- 7. Solve: the cards, the runners and the tag go, leaving the dark fade (the equation by itself,
-    // as in Q6 to Q8; the track has been away since 2), and the equation glides to the middle of the
-    // screen, at the working's size (js/carts.js, workSize), with nothing beside it (as Q8's: review of
-    // 2026-12-11, "Remove zippy and equation will be in center"); "Now, let's solve it together."; then it is
-    // solved together, one operation a step, each result a row with a blank, a Choose box (js/carts.js,
-    // solveSteps)
+    // ---- 7. Find x: the cards, the runners and the tag go, leaving the dark fade (the equation by itself,
+    // as in Q6 to Q8; the track has been away since 2), and the equation glides up to the middle of the
+    // screen and grows, with nothing beside it (as Q8's: review of 2026-12-11, "Remove zippy and equation will
+    // be in center"); x lit on "value of x"; the line said, a Choose box of x, a first try, as Q7's and Q8's
+    // (asked 2026-12-17: "equation ke baad hum pehle x ki value pooch rhe the, glat kiya toh Let's do it
+    // together"; until then it was solved together straight away)
     await newStep();
     const W = rooms.C;
     {
@@ -601,12 +602,36 @@
       CQ.lit.off();
       await when(Promise.all([...S.cards, ...S.runners, S.tag].map((e) => K.fadeOut(e, 550))));
       await when(K.sceneAside(S, trackBand, 700)); // (gone already, unless a jump came here)
-      W.fixed = K.workSize(W, Q.solve, K.SOLVE);
+      W.fixed = K.SIZE.hero; // (the equation by itself: one size in every word problem, js/carts.js)
       await K.moveRoom(W, K.SOLVE);
       await wait(K.TEMPO.beat);
-      await say("q9Solve", { advance: "auto", pause: 300 });
-      await K.solveSteps(W, Q.solve);
-      await wait(700);
+      say("q9FindX", { advance: "none" });
+      K.lightAlong("q9FindX", [{ on: on.valueX, what: "x" }], () => eqRow);
+      await untilEnd("q9FindX");
+      await K.litOff();
+      const ch = await K.askRow(W, Q.ask, Q.xChoices, Q.x, { once: true, cls: "p2-eq" });
+      const res = await when(ch.promise);
+      if (res.ok) {
+        // x found, the last answer of the set: confetti
+        ch.row.classList.add("final");
+        const c = CQ.centerOf(ch.row.cells[2] || ch.row.cells[0]);
+        CQ.fx.confetti(CQ.ui.layer, c ? c.x : 960, c ? c.y : 420, 44);
+        CQ.audio.play("confetti");
+        await wait(1000);
+      } else {
+        // Wrong: "Now, let's solve it together.", the equation gliding to the working's size (js/carts.js,
+        // workSize: every row in view to the last) as it is said; then it is solved together, one operation
+        // a step, each result a row with a blank, a Choose box (js/carts.js, solveSteps)
+        CQ.track("hint_shown", { level: Q.id, tier: 1, step: "solve" });
+        await wait(600);
+        await K.dropRows(W, [ch.row]);
+        await newStep();
+        const tog = say("q9Solve", { advance: "auto", pause: 300 });
+        await K.resize(W, K.workSize(W, Q.solve));
+        await when(tog);
+        await K.solveSteps(W, Q.solve);
+        await wait(700);
+      }
     }
 
     // (No check of x = 4 here: the storyboard's panel 8, removed in the review of 2026-12-15, "remove

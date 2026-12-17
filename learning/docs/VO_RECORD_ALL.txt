@@ -139,7 +139,8 @@ vo178   The value of x is four.
 
 QUESTION 8  (the locked treasure chest: (x − 1)/3 = (x + 3)/5)
 --------------------------------------------------------------
-(One of its lines is a clip already made: "Let's solve it together." is vo097.)
+(Two of its lines are clips already made: "Now, find the value of x." is vo107 (asked once the
+equation is made, since 2026-12-17) and "Let's solve it together." is vo097.)
 vo111   ज़िप्पी found a locked treasure chest with two clues!
 vo112   Here are the two clues.
 vo163   Both clues give the same result!
@@ -158,6 +159,8 @@ vo179   The secret number is seven.
 
 QUESTION 9  (the castle race: 0.5x + 1.2 = 0.2x + 2.4)
 ------------------------------------------------------
+(One of its lines is a clip already made: "Now, find the value of x." is vo107, asked once the
+equation is made, since 2026-12-17.)
 vo121   ज़िप्पी is watching a race between two runners!
 vo122   Here are the two runners.
 vo168   When will both runners be the same distance from the start?
