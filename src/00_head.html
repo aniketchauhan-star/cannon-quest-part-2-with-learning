@@ -461,12 +461,15 @@ body.dragging,body.dragging *{cursor:grabbing !important}
 #endTitle .f::before,#endTitle .f::after{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
 #endTitle .f::after{color:#e8700a;transform:translateY(.05em)}
 #endTitle .f::before{color:#0e5a62;-webkit-text-stroke:.15em #0e5a62;transform:translateY(.05em);filter:drop-shadow(0 .05em 0 #08424a) drop-shadow(0 .1em .09em rgba(8,28,48,.38))}
-/* Play again + Home, under x (they only take taps once they're up). The title and the buttons are rows as wide as
+/* Play again, Replay + Home, under x (they only take taps once they're up). The title and the buttons are rows as wide as
    the stage, their content centred (GSAP moves them, so no CSS translate to centre them: it would be folded in) */
 #endBtns{position:absolute;left:0;top:808px;width:1672px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0;pointer-events:none}
 #endBtns.on .pill{pointer-events:auto}
 .pill{display:flex;align-items:center;gap:10px;height:72px;padding:0 30px 0 22px;border-radius:99px;font-size:28px;line-height:1;color:#fff;background:linear-gradient(#ffb03b,#ff8a0d 55%,#ef6400);box-shadow:0 0 0 4px #fff,0 6px 0 4px #b84e00,0 12px 20px rgba(20,10,60,.3);transition:transform .15s ease-out,filter .15s ease-out}
 .pill.alt{background:linear-gradient(#6b5bd6,#4b3aa8 55%,#3a2b8c);box-shadow:0 0 0 4px #fff,0 6px 0 4px #241868,0 12px 20px rgba(20,10,60,.3)}
+/* Replay: the whole game again, from the learning section (the user, 17 Dec 2026: "add a replay button in last whole
+   game user tap then again learning section come"); teal, the logo's outline colour, between Play again and Home */
+.pill.teal{background:linear-gradient(#2cc2b0,#14998a 55%,#0b7b6f);box-shadow:0 0 0 4px #fff,0 6px 0 4px #075349,0 12px 20px rgba(20,10,60,.3)}
 .pill svg{width:34px;height:34px;flex:none}
 .pill:hover{transform:translateY(-2px);filter:brightness(1.07)}
 .pill:active{transform:translateY(2px) scale(.97)}
@@ -544,6 +547,7 @@ html:not(.fit) #stage,html:not(.fit) #stageTop{visibility:hidden} /* (until fitS
       <div id="endTitle" role="heading" aria-level="1" aria-live="polite"></div>
       <div id="endBtns">
         <button id="againBtn" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span data-i18n="btnPlayAgain"></span><i class="rip" aria-hidden="true"></i><i class="gleam" aria-hidden="true"><i></i></i></button>
+        <button id="replayBtn" class="pill teal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14"/><path d="M19 5 9 12l10 7z"/></svg><span data-i18n="btnReplay"></span></button>
         <button id="homeBtn" class="pill alt"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span data-i18n="btnHome"></span></button>
       </div>
     </div>

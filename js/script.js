@@ -4309,16 +4309,19 @@ const EndCard = {
     words.forEach((w, i) => tl.call(() => this.twinkle(w), null, T0 + i * GAP + D * 0.62));
     tl.call(() => { this.float = gsap.to(t, { y: -6, duration: 1.7, ease: 'sine.inOut', yoyo: true, repeat: -1 }); }, null, T0 + words.length * GAP + D);
     // the buttons, one after the other: each pops up out of the deck (from small, overshooting a little) and settles;
-    // Play again with the start screen's Play sound and a puff of glitter off its ends, Home softer just after it
-    const again = $('#againBtn'), home = $('#homeBtn'), B = Math.max(btnAt, T0 + words.length * GAP + D);
-    gsap.set([again, home], { opacity: 0, transition: 'none' }); // (no CSS hover transition while GSAP moves them)
+    // Play again with the start screen's Play sound and a puff of glitter off its ends, then Replay (the whole game
+    // again, from the learning section) and Home, softer, just after it
+    const again = $('#againBtn'), replay = $('#replayBtn'), home = $('#homeBtn'), B = Math.max(btnAt, T0 + words.length * GAP + D);
+    gsap.set([again, replay, home], { opacity: 0, transition: 'none' }); // (no CSS hover transition while GSAP moves them)
     tl.set(b, { opacity: 1 }, B)
       .call(() => b.classList.add('on'), null, B)
       .fromTo(again, { opacity: 0, y: 70, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.9)', clearProps: 'transform,transition' }, B)
       .call(() => Sound.cork(), null, B + 0.04)
       .call(() => this.puff(again), null, B + 0.3)
-      .fromTo(home, { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)', clearProps: 'transform,transition' }, B + 0.38)
+      .fromTo(replay, { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)', clearProps: 'transform,transition' }, B + 0.38)
       .call(() => Sound.pop(0.85), null, B + 0.42)
+      .fromTo(home, { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)', clearProps: 'transform,transition' }, B + 0.62)
+      .call(() => Sound.pop(0.95), null, B + 0.66)
       .call(() => this.invite(again), null, B + 1.2); // (after puff's own ripple has run out)
   },
   // Play again has popped up: glitter off both its ends (not over its word), and a first, stronger ripple
@@ -4392,6 +4395,15 @@ async function restartGame() {
 function goHome() {
   Sound.click();
   try { sessionStorage.setItem('cq.home', '1'); } catch (e) { /* (no storage: the tutorial shows again) */ }
+  location.reload();
+}
+// Replay: the whole game again, from the learning section (the user, 17 Dec 2026: "add a replay button in last whole
+// game user tap then again learning section come"). The page starts again as on a first visit: the learning's own
+// start screen, its Play (a tap, so a tablet lets its sound play), the learning from its intro, the two bridge lines,
+// then the cannon game with its tutorial
+function replayAll() {
+  Sound.click();
+  try { sessionStorage.removeItem('cq.home'); } catch (e) { /* (no storage: nothing to forget) */ }
   location.reload();
 }
 
@@ -4501,6 +4513,7 @@ function wireInput() {
   $('#fireBtn').addEventListener('pointerdown', (e) => { e.preventDefault(); tapFire(); });
   $('#playBtn').addEventListener('click', onPlay);
   $('#againBtn').addEventListener('click', () => { Sound.click(); restartGame(); });
+  $('#replayBtn').addEventListener('click', replayAll);
   $('#homeBtn').addEventListener('click', goHome);
   // a tap anywhere on the scene while x is being freed skips to the next question (design review: "let a tap skip
   // the celebration")

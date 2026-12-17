@@ -18,6 +18,7 @@ window.GAME_LOCALES = {
     "btnPlay": "Play",
     "btnFire": "Fire",
     "btnPlayAgain": "Play again",
+    "btnReplay": "Replay",
     "btnHome": "Home",
     "hintLoadOne": "Load an orb first.",
     "hintLoadAll": "Load {n} orbs first.",

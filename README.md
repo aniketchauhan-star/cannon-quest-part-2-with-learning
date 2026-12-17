@@ -65,10 +65,11 @@ the other; gather the x-terms on one side, the numbers on the other, then divide
 4. The **cannon game** starts as before: the welcome line, the scene builds, the spotlight tutorial,
    then six rounds.
 
-The learning section plays once per visit, like the tutorial: after **Play again** on the end screen
-the next game starts straight away, and **Home** opens the Cannon Quest 2 start screen, whose **Play**
-goes straight to the cannon game. That start screen is also what shows if the `learning/` folder is
-missing.
+The end screen has three buttons. **Play again** starts the next cannon game straight away.
+**Replay** plays the whole game again from the beginning: Zippy's start screen, the learning section,
+the two lines, then the cannon game with its tutorial. **Home** opens the Cannon Quest 2 start screen,
+whose **Play** goes straight to the cannon game. That start screen is also what shows if the `learning/`
+folder is missing.
 
 | Shortcut | What it does |
 |---|---|
